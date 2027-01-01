@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
-import { defineConfig, type Plugin } from 'vite'
+import { defineConfig, loadEnv, type Plugin } from 'vite'
 
 /**
  * Çevrimdışı kullanım: sw/sw.js'i derleme çıktısının listesiyle doldurup dist/sw.js yazar. Sürüm, önceden önbelleğe
@@ -67,11 +67,49 @@ function servisCalisani(): Plugin {
   }
 }
 
+/**
+ * İçerik güvenlik politikası: barındırma başlık ayarı vermez (GitHub Pages), bu yüzden her sayfaya <meta> olarak
+ * yazılır. Uygulamanın konuştuğu tek dış adres taban harita; uydu anahtarı varsa MapTiler da eklenir (K-1, K-16).
+ * Yalnız derlemede: geliştirme sunucusunun satır içi betikleri politikaya takılır.
+ */
+function icerikPolitikasi(uydu: boolean): Plugin {
+  const harita = ['https://tiles.openfreemap.org', ...(uydu ? ['https://api.maptiler.com'] : [])].join(' ')
+  const politika = [
+    "default-src 'none'",
+    "script-src 'self'",
+    "worker-src 'self' blob:",
+    // Radix kaydırma kilidi ve React stil öznitelikleri satır içi stil yazar.
+    "style-src 'self' 'unsafe-inline'",
+    "font-src 'self'",
+    `img-src 'self' data: blob: ${harita}`,
+    `connect-src 'self' ${harita}`,
+    "manifest-src 'self'",
+    "base-uri 'none'",
+    "form-action 'none'",
+  ].join('; ')
+  return {
+    name: 'yapirisk-icerik-politikasi',
+    apply: 'build',
+    transformIndexHtml: () => [
+      {
+        tag: 'meta',
+        attrs: { 'http-equiv': 'Content-Security-Policy', content: politika },
+        injectTo: 'head-prepend',
+      },
+    ],
+  }
+}
+
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   // GitHub Pages proje sitesi alt yolda yayınlanır (.github/workflows/pages.yml); yerelde kök.
   base: process.env.YAPIRISK_TABAN ?? '/',
-  plugins: [react(), tailwindcss(), servisCalisani()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    servisCalisani(),
+    icerikPolitikasi(!!loadEnv(mode, process.cwd(), 'VITE_').VITE_MAPTILER_ANAHTARI?.trim()),
+  ],
   // MapLibre worker'ı ES modülü olarak yüklenir ({ type: 'module' }).
   worker: { format: 'es' },
   // MapLibre GL tek başına ~1 MB; tembel yüklenen Harita parçasında kalır, bölünemez.
@@ -91,4 +129,4 @@ export default defineConfig({
   resolve: {
     alias: { '@': path.resolve(import.meta.dirname, './src') },
   },
-})
+}))

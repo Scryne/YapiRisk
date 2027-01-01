@@ -1,6 +1,7 @@
 # Bağımlılıklar / derleme çıktıları
 node_modules/
 dist/
+dist-e2e/
 build/
 .next/
 .turbo/

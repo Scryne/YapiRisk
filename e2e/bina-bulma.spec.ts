@@ -90,24 +90,52 @@ test('S1: 10 ilçe merkezinde gösterilen SS spike değeriyle ±0,001', async ({
   }
 })
 
-test("uydu katmanı yalnız açılınca MapTiler'a istek atar; logo ve not görünür", async ({ page }) => {
-  const maptiler: string[] = []
-  page.on('request', (r) => r.url().startsWith('https://api.maptiler.com/') && maptiler.push(r.url()))
-  await page.goto('/#harita=18/38.6140/27.4303')
-  await hazirBekle(page)
-  const dugme = page.getByRole('button', { name: 'Uydu görünümü' })
-  test.skip((await dugme.count()) === 0, 'MapTiler anahtarı yok (VITE_MAPTILER_ANAHTARI); uydu düğmesi gizli')
+test.describe('uydu katmanı', () => {
+  // Servis çalışanı açıkken Playwright bazı istekleri göremez; burada yalnız uydu istekleri sınanıyor.
+  test.use({ serviceWorkers: 'block' })
+  // 1 × 1 saydam PNG
+  const KARO = Buffer.from(
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==',
+    'base64',
+  )
 
-  await expect(page.locator('main')).toHaveAttribute('data-yakinlik', '18.0', { timeout: 20_000 })
-  expect(maptiler).toEqual([])
+  test("yalnız açılınca MapTiler'a istek atar; logo ve not görünür", async ({ page }) => {
+    const maptiler: string[] = []
+    await page.route('https://api.maptiler.com/**', (r) => {
+      maptiler.push(r.request().url())
+      return r.fulfill({
+        contentType: 'image/png',
+        body: KARO,
+        headers: { 'access-control-allow-origin': '*' },
+      })
+    })
+    await page.goto('/#harita=18/38.6140/27.4303')
+    await hazirBekle(page)
+    const dugme = page.getByRole('button', { name: 'Uydu görünümü' })
+    await expect(page.locator('main')).toHaveAttribute('data-yakinlik', '18.0', { timeout: 20_000 })
+    expect(maptiler).toEqual([])
 
-  await dugme.click()
-  await expect(dugme).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.getByRole('link', { name: 'MapTiler', exact: true })).toBeVisible()
-  await expect(page.getByText('baktığınız bölge MapTiler')).toBeVisible()
-  await expect.poll(() => maptiler.length, { timeout: 15_000 }).toBeGreaterThan(0)
-  await expect(page.getByRole('alert')).toHaveCount(0)
+    await dugme.click()
+    await expect(dugme).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByRole('link', { name: 'MapTiler', exact: true })).toBeVisible()
+    await expect(page.getByText('baktığınız bölge MapTiler')).toBeVisible()
+    await expect.poll(() => maptiler.length, { timeout: 15_000 }).toBeGreaterThan(0)
+    // Testin derlemesinde gerçek anahtar yok.
+    expect(maptiler.every((u) => u.endsWith('?key=e2e-sahte-anahtar'))).toBe(true)
+    await expect(page.getByRole('alert')).toHaveCount(0)
 
-  await dugme.click()
-  await expect(page.getByRole('link', { name: 'MapTiler', exact: true })).toBeHidden()
+    await dugme.click()
+    await expect(page.getByRole('link', { name: 'MapTiler', exact: true })).toBeHidden()
+  })
+
+  test('görüntü alınamazsa kapanır ve söylenir', async ({ page }) => {
+    await page.route('https://api.maptiler.com/**', (r) => r.fulfill({ status: 403, body: 'kota' }))
+    await page.goto('/#harita=18/38.6140/27.4303')
+    await hazirBekle(page)
+    await expect(page.locator('main')).toHaveAttribute('data-yakinlik', '18.0', { timeout: 20_000 })
+    const dugme = page.getByRole('button', { name: 'Uydu görünümü' })
+    await dugme.click()
+    await expect(page.getByRole('alert')).toContainText('Uydu görüntüsü şu an alınamıyor')
+    await expect(dugme).toHaveAttribute('aria-pressed', 'false')
+  })
 })

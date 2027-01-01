@@ -1,7 +1,7 @@
 // Çevrimdışı kullanım (Faz 6.7): binanın önünde çekim zayıfken de uygulama açılsın, daha önce gezilen harita ve
 // binalar görünsün. Derlemede vite.config.ts'teki eklenti __SURUM__ ve __ONCEDEN__'i doldurup dist/sw.js yazar.
 // Önbellek yalnız bu tarayıcıda; hiçbir şey dışarı gönderilmez (K-1). Uydu karoları (MapTiler) önbelleğe alınmaz.
-/* global self, caches, URL, Response */
+/* global self, caches, fetch, URL, Response, setTimeout */
 
 const SURUM = '__SURUM__'
 /** Bina parçalarının sürümü: il paketlerinin kaynak.json özetleri; boru hattı parçaları değiştirince yenilenir. */
@@ -49,14 +49,33 @@ async function kirp(ad) {
   for (let i = 0; i < fazla; i++) await c.delete(anahtarlar[i])
 }
 
-/** Önce ağ; ağ yoksa önbellek. Sayfalar ve veri kaydı güncel kalsın. */
-async function onceAg(istek, ad) {
+/** Depolama doluysa kayıt atlanır; ağdan gelen yanıt yine sayfaya ulaşır. */
+async function kaydet(istek, ad, kopya) {
   try {
-    const yanit = await fetch(istek)
-    if (yanit.ok) (await caches.open(ad)).put(istek, yanit.clone())
-    return yanit
+    await (await caches.open(ad)).put(istek, kopya)
+    if (SINIR[ad]) await kirp(ad)
   } catch {
-    const kayitli = await caches.match(istek, { ignoreSearch: true, ignoreVary: true })
+    // Kota dolu ya da önbellek kapalı: uygulama çevrimiçi olarak aynen çalışır.
+  }
+}
+
+/** Önbellekte kopya varken zayıf bağlantıda ağ en çok bu kadar beklenir. */
+const AG_BEKLEME = 5000
+
+/** Önce ağ; ağ yoksa ya da yanıt gecikirse önbellek. Sayfalar, veri kaydı ve harita stili güncel kalsın. */
+async function onceAg(istek, ad) {
+  const kayitli = await caches.match(istek, { ignoreSearch: true, ignoreVary: true }).catch(() => undefined)
+  const agdan = fetch(istek).then((yanit) => {
+    if (yanit.ok) void kaydet(istek, ad, yanit.clone())
+    return yanit
+  })
+  try {
+    if (!kayitli) return await agdan
+    agdan.catch(() => {})
+    const gec = new Promise((coz) => setTimeout(() => coz(kayitli), AG_BEKLEME))
+    const yanit = await Promise.race([agdan, gec])
+    return yanit.ok ? yanit : kayitli
+  } catch {
     if (kayitli) return kayitli
     if (istek.mode === 'navigate') {
       const ana = await caches.match(new URL('index.html', kok).href, { ignoreVary: true })
@@ -71,13 +90,10 @@ async function onceAg(istek, ad) {
  * betiğinin (Origin başlıklı) isteğiyle eşleşmezdi (vite preview'da görüldü).
  */
 async function onceOnbellek(istek, ad) {
-  const kayitli = await caches.match(istek, { ignoreVary: true })
+  const kayitli = await caches.match(istek, { ignoreVary: true }).catch(() => undefined)
   if (kayitli) return kayitli
   const yanit = await fetch(istek)
-  if (yanit.ok) {
-    await (await caches.open(ad)).put(istek, yanit.clone())
-    if (SINIR[ad]) kirp(ad)
-  }
+  if (yanit.ok) void kaydet(istek, ad, yanit.clone())
   return yanit
 }
 
@@ -86,7 +102,10 @@ self.addEventListener('fetch', (e) => {
   if (istek.method !== 'GET') return
   const url = istek.url
   if (url.startsWith(TABAN_HARITA)) {
-    e.respondWith(onceOnbellek(istek, KARO))
+    // Karo, simge ve yazı adresleri sürümlü. Stil ve karo listesi değişir: eskisi süresiz kalmasın.
+    const degisken =
+      url.startsWith(`${TABAN_HARITA}styles/`) || /^planet\/?$/.test(url.slice(TABAN_HARITA.length))
+    e.respondWith(degisken ? onceAg(istek, KARO) : onceOnbellek(istek, KARO))
     return
   }
   if (!url.startsWith(kok)) return
