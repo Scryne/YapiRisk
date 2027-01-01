@@ -1,0 +1,2374 @@
+{
+  "aciklama": "spike/S3/bagimsiz_hesap.py çıktısı; elle düzenlenmez.",
+  "bolgeParcalari": {
+    "ZA": [
+      [1, "IV"],
+      [938, "III"],
+      [1250, "II"]
+    ],
+    "ZB": [
+      [1, "IV"],
+      [834, "III"],
+      [1112, "II"]
+    ],
+    "ZC": [
+      [1, "IV"],
+      [385, "III"],
+      [595, "II"],
+      [834, "I"]
+    ],
+    "ZD": [
+      [1, "IV"],
+      [325, "III"],
+      [553, "II"],
+      [868, "I"]
+    ],
+    "ZE": [
+      [1, "IV"],
+      [209, "III"],
+      [358, "II"],
+      [788, "I"]
+    ],
+    "bilmiyorum": [
+      [1, "IV"],
+      [209, "III"],
+      [358, "II"],
+      [788, "I"]
+    ]
+  },
+  "ornekler": [
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "tdth",
+        "ss": "0.5",
+        "zemin": "bilmiyorum"
+      },
+      "cevaplar": {
+        "kat": 1,
+        "sistem": "BACP",
+        "kalite": "orta",
+        "yumusakKat": true,
+        "agirCikma": true,
+        "duseydeDuzensizlik": false,
+        "plandaDuzensizlik": false,
+        "kisaKolon": true,
+        "zeminEgimi": false,
+        "nizam": "farkli-kenar"
+      },
+      "beklenen": {
+        "bolgeler": ["II", "II"],
+        "pp": [170, 170],
+        "bant": "dusuk"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "1.528",
+        "zemin": "ZD",
+        "bant": ["0.72", "1.14"]
+      },
+      "cevaplar": {
+        "kat": 1,
+        "tur": "donatili",
+        "malzemeKalitesi": "orta",
+        "duvarIsciligi": "bilmiyorum",
+        "mevcutHasar": true,
+        "plan": "duzenli",
+        "duvarMiktari": "orta",
+        "yatayHatil": "pencereUstu",
+        "boslukDuzeni": "bilmiyorum",
+        "cepheKatFarki": "bilmiyorum",
+        "yumusakKat": false,
+        "doseme": "volto",
+        "harc": "camur",
+        "duvarDuvar": "iyi",
+        "duvarDoseme": "kotu",
+        "cati": "bilmiyorum",
+        "nizam": "ayni-kenar"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "I"],
+        "pp": [110, 135],
+        "bant": "dusuk"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "0.247",
+        "zemin": "ZE",
+        "bant": ["0.72", "1.25"]
+      },
+      "cevaplar": {
+        "kat": 2,
+        "sistem": "BAC",
+        "kalite": "bilmiyorum",
+        "yumusakKat": false,
+        "agirCikma": false,
+        "duseydeDuzensizlik": true,
+        "plandaDuzensizlik": false,
+        "kisaKolon": false,
+        "zeminEgimi": false,
+        "nizam": "ayni-kenar"
+      },
+      "beklenen": {
+        "bolgeler": ["III", "IV"],
+        "pp": [125, 180],
+        "bant": "dusuk"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "tdth",
+        "ss": "0.631",
+        "zemin": "ZE"
+      },
+      "cevaplar": {
+        "kat": 2,
+        "tur": "kusatilmis",
+        "malzemeKalitesi": "orta",
+        "duvarIsciligi": "kotu",
+        "mevcutHasar": true,
+        "plan": "asiriDuzensiz",
+        "duvarMiktari": "az",
+        "yatayHatil": "yok",
+        "boslukDuzeni": "azDuzenli",
+        "cepheKatFarki": false,
+        "yumusakKat": true,
+        "doseme": "bilmiyorum",
+        "harc": "kirec",
+        "duvarDuvar": "bilmiyorum",
+        "duvarDoseme": "iyi",
+        "cati": "kiremit",
+        "nizam": "ayni-orta"
+      },
+      "beklenen": {
+        "bolgeler": ["II", "II"],
+        "pp": [60, 70],
+        "bant": "orta"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "0.9375",
+        "zemin": "ZB",
+        "bant": ["0.72", "1.34"]
+      },
+      "cevaplar": {
+        "kat": 3,
+        "sistem": "BACP",
+        "kalite": "orta",
+        "yumusakKat": "bilmiyorum",
+        "agirCikma": true,
+        "duseydeDuzensizlik": false,
+        "plandaDuzensizlik": "bilmiyorum",
+        "kisaKolon": false,
+        "zeminEgimi": true,
+        "nizam": "farkli-kenar"
+      },
+      "beklenen": {
+        "bolgeler": ["II", "IV"],
+        "pp": [107, 207],
+        "bant": "dusuk"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "1.079",
+        "zemin": "bilmiyorum",
+        "bant": ["0.72", "1.14"]
+      },
+      "cevaplar": {
+        "kat": 3,
+        "tur": "karma",
+        "malzemeKalitesi": "orta",
+        "duvarIsciligi": "iyi",
+        "mevcutHasar": false,
+        "plan": "asiriDuzensiz",
+        "duvarMiktari": "orta",
+        "yatayHatil": "duvarUstu",
+        "boslukDuzeni": "duzenli",
+        "cepheKatFarki": false,
+        "yumusakKat": true,
+        "doseme": "bilmiyorum",
+        "harc": "yok",
+        "duvarDuvar": "kotu",
+        "duvarDoseme": "bilmiyorum",
+        "cati": "toprak",
+        "nizam": "ayrik"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "I"],
+        "pp": [25, 35],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "tdth",
+        "ss": "1.335",
+        "zemin": "ZC"
+      },
+      "cevaplar": {
+        "kat": 4,
+        "sistem": "BACP",
+        "kalite": "kotu",
+        "yumusakKat": false,
+        "agirCikma": true,
+        "duseydeDuzensizlik": false,
+        "plandaDuzensizlik": "bilmiyorum",
+        "kisaKolon": true,
+        "zeminEgimi": false,
+        "nizam": "ayrik"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "I"],
+        "pp": [70, 80],
+        "bant": "orta"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "0.553",
+        "zemin": "bilmiyorum",
+        "bant": ["0.72", "1.14"]
+      },
+      "cevaplar": {
+        "kat": 4,
+        "tur": "donatisiz",
+        "malzemeKalitesi": "iyi",
+        "duvarIsciligi": "orta",
+        "mevcutHasar": false,
+        "plan": "duzenli",
+        "duvarMiktari": "cok",
+        "yatayHatil": "pencereUstu",
+        "boslukDuzeni": "duzenli",
+        "cepheKatFarki": true,
+        "yumusakKat": true,
+        "doseme": "volto",
+        "harc": "yok",
+        "duvarDuvar": "kotu",
+        "duvarDoseme": "iyi",
+        "cati": "beton",
+        "nizam": "farkli-orta"
+      },
+      "beklenen": {
+        "bolgeler": ["II", "II"],
+        "pp": [55, 55],
+        "bant": "orta"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "0.8",
+        "zemin": "ZA",
+        "bant": ["0.72", "1.34"]
+      },
+      "cevaplar": {
+        "kat": 5,
+        "sistem": "BACP",
+        "kalite": "kotu",
+        "yumusakKat": true,
+        "agirCikma": "bilmiyorum",
+        "duseydeDuzensizlik": false,
+        "plandaDuzensizlik": false,
+        "kisaKolon": false,
+        "zeminEgimi": "bilmiyorum",
+        "nizam": "bilmiyorum"
+      },
+      "beklenen": {
+        "bolgeler": ["III", "IV"],
+        "pp": [47, 120],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "tdth",
+        "ss": "1.604",
+        "zemin": "ZE"
+      },
+      "cevaplar": {
+        "kat": 5,
+        "tur": "kusatilmis",
+        "malzemeKalitesi": "iyi",
+        "duvarIsciligi": "kotu",
+        "mevcutHasar": false,
+        "plan": "duzensiz",
+        "duvarMiktari": "bilmiyorum",
+        "yatayHatil": "pencereUstu",
+        "boslukDuzeni": "bilmiyorum",
+        "cepheKatFarki": "bilmiyorum",
+        "yumusakKat": false,
+        "doseme": "volto",
+        "harc": "bilmiyorum",
+        "duvarDuvar": "iyi",
+        "duvarDoseme": "bilmiyorum",
+        "cati": "sac",
+        "nizam": "ayrik"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "I"],
+        "pp": [5, 70],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "1.283",
+        "zemin": "ZB",
+        "bant": ["0.52", "0.97"]
+      },
+      "cevaplar": {
+        "kat": 6,
+        "sistem": "BAC",
+        "kalite": "orta",
+        "yumusakKat": true,
+        "agirCikma": "bilmiyorum",
+        "duseydeDuzensizlik": false,
+        "plandaDuzensizlik": true,
+        "kisaKolon": false,
+        "zeminEgimi": true,
+        "nizam": "bilmiyorum"
+      },
+      "beklenen": {
+        "bolgeler": ["II", "II"],
+        "pp": [-53, -8],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "1.692",
+        "zemin": "ZA",
+        "bant": ["0.72", "1.14"]
+      },
+      "cevaplar": {
+        "kat": 1,
+        "tur": "donatisiz",
+        "malzemeKalitesi": "orta",
+        "duvarIsciligi": "iyi",
+        "mevcutHasar": "bilmiyorum",
+        "plan": "bilmiyorum",
+        "duvarMiktari": "orta",
+        "yatayHatil": "yok",
+        "boslukDuzeni": "duzensiz",
+        "cepheKatFarki": true,
+        "yumusakKat": "bilmiyorum",
+        "doseme": "ahsap",
+        "harc": "camur",
+        "duvarDuvar": "iyi",
+        "duvarDoseme": "kotu",
+        "cati": "kiremit",
+        "nizam": "ayni-orta"
+      },
+      "beklenen": {
+        "bolgeler": ["II", "II"],
+        "pp": [70, 85],
+        "bant": "orta"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "tdth",
+        "ss": "1.25",
+        "zemin": "ZA"
+      },
+      "cevaplar": {
+        "kat": 7,
+        "sistem": "BAC",
+        "kalite": "iyi",
+        "yumusakKat": true,
+        "agirCikma": true,
+        "duseydeDuzensizlik": true,
+        "plandaDuzensizlik": true,
+        "kisaKolon": true,
+        "zeminEgimi": true,
+        "nizam": "bilmiyorum"
+      },
+      "beklenen": {
+        "bolgeler": ["II", "II"],
+        "pp": [-43, -28],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "1.175",
+        "zemin": "ZB",
+        "bant": ["0.72", "1.14"]
+      },
+      "cevaplar": {
+        "kat": 2,
+        "tur": "kusatilmis",
+        "malzemeKalitesi": "kotu",
+        "duvarIsciligi": "iyi",
+        "mevcutHasar": "bilmiyorum",
+        "plan": "duzenli",
+        "duvarMiktari": "bilmiyorum",
+        "yatayHatil": "yok",
+        "boslukDuzeni": "bilmiyorum",
+        "cepheKatFarki": "bilmiyorum",
+        "yumusakKat": false,
+        "doseme": "ahsap",
+        "harc": "camur",
+        "duvarDuvar": "kotu",
+        "duvarDoseme": "bilmiyorum",
+        "cati": "sac",
+        "nizam": "farkli-orta"
+      },
+      "beklenen": {
+        "bolgeler": ["II", "III"],
+        "pp": [70, 100],
+        "bant": "orta"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "1.440",
+        "zemin": "bilmiyorum",
+        "bant": ["0.72", "1.14"]
+      },
+      "cevaplar": {
+        "kat": 1,
+        "sistem": "BACP",
+        "kalite": "bilmiyorum",
+        "yumusakKat": true,
+        "agirCikma": true,
+        "duseydeDuzensizlik": true,
+        "plandaDuzensizlik": false,
+        "kisaKolon": "bilmiyorum",
+        "zeminEgimi": true,
+        "nizam": "ayni-kenar"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "I"],
+        "pp": [127, 152],
+        "bant": "dusuk"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "tdth",
+        "ss": "0.604",
+        "zemin": "ZA"
+      },
+      "cevaplar": {
+        "kat": 3,
+        "tur": "kusatilmis",
+        "malzemeKalitesi": "orta",
+        "duvarIsciligi": "kotu",
+        "mevcutHasar": false,
+        "plan": "duzenli",
+        "duvarMiktari": "orta",
+        "yatayHatil": "bilmiyorum",
+        "boslukDuzeni": "bilmiyorum",
+        "cepheKatFarki": false,
+        "yumusakKat": false,
+        "doseme": "ahsap",
+        "harc": "cimento",
+        "duvarDuvar": "iyi",
+        "duvarDoseme": "kotu",
+        "cati": "beton",
+        "nizam": "ayni-kenar"
+      },
+      "beklenen": {
+        "bolgeler": ["IV", "IV"],
+        "pp": [90, 105],
+        "bant": "orta"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "0.625",
+        "zemin": "ZA",
+        "bant": ["0.72", "1.14"]
+      },
+      "cevaplar": {
+        "kat": 2,
+        "sistem": "BACP",
+        "kalite": "kotu",
+        "yumusakKat": false,
+        "agirCikma": false,
+        "duseydeDuzensizlik": false,
+        "plandaDuzensizlik": true,
+        "kisaKolon": true,
+        "zeminEgimi": false,
+        "nizam": "ayni-orta"
+      },
+      "beklenen": {
+        "bolgeler": ["IV", "IV"],
+        "pp": [265, 265],
+        "bant": "dusuk"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "1.019",
+        "zemin": "bilmiyorum",
+        "bant": ["0.52", "0.97"]
+      },
+      "cevaplar": {
+        "kat": 4,
+        "tur": "kusatilmis",
+        "malzemeKalitesi": "orta",
+        "duvarIsciligi": "iyi",
+        "mevcutHasar": true,
+        "plan": "duzenli",
+        "duvarMiktari": "orta",
+        "yatayHatil": "bilmiyorum",
+        "boslukDuzeni": "duzenli",
+        "cepheKatFarki": false,
+        "yumusakKat": false,
+        "doseme": "ahsap",
+        "harc": "cimento",
+        "duvarDuvar": "iyi",
+        "duvarDoseme": "kotu",
+        "cati": "sac",
+        "nizam": "ayni-kenar"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "I"],
+        "pp": [75, 80],
+        "bant": "orta"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "tdth",
+        "ss": "0.204",
+        "zemin": "ZD"
+      },
+      "cevaplar": {
+        "kat": 3,
+        "sistem": "bilmiyorum",
+        "kalite": "orta",
+        "yumusakKat": true,
+        "agirCikma": false,
+        "duseydeDuzensizlik": true,
+        "plandaDuzensizlik": true,
+        "kisaKolon": true,
+        "zeminEgimi": "bilmiyorum",
+        "nizam": "farkli-kenar"
+      },
+      "beklenen": {
+        "bolgeler": ["IV", "IV"],
+        "pp": [97, 100],
+        "bant": "orta"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "1.136",
+        "zemin": "ZE",
+        "bant": ["0.72", "1.14"]
+      },
+      "cevaplar": {
+        "kat": 5,
+        "tur": "donatisiz",
+        "malzemeKalitesi": "bilmiyorum",
+        "duvarIsciligi": "orta",
+        "mevcutHasar": false,
+        "plan": "duzensiz",
+        "duvarMiktari": "bilmiyorum",
+        "yatayHatil": "pencereUstu",
+        "boslukDuzeni": "azDuzenli",
+        "cepheKatFarki": false,
+        "yumusakKat": true,
+        "doseme": "volto",
+        "harc": "yok",
+        "duvarDuvar": "iyi",
+        "duvarDoseme": "iyi",
+        "cati": "kiremit",
+        "nizam": "farkli-orta"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "I"],
+        "pp": [-30, 20],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "1.25",
+        "zemin": "ZA",
+        "bant": ["0.72", "1.34"]
+      },
+      "cevaplar": {
+        "kat": 4,
+        "sistem": "BAC",
+        "kalite": "orta",
+        "yumusakKat": false,
+        "agirCikma": false,
+        "duseydeDuzensizlik": true,
+        "plandaDuzensizlik": "bilmiyorum",
+        "kisaKolon": false,
+        "zeminEgimi": "bilmiyorum",
+        "nizam": "ayni-orta"
+      },
+      "beklenen": {
+        "bolgeler": ["II", "IV"],
+        "pp": [47, 130],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "tdth",
+        "ss": "0.316",
+        "zemin": "bilmiyorum"
+      },
+      "cevaplar": {
+        "kat": 1,
+        "tur": "kusatilmis",
+        "malzemeKalitesi": "iyi",
+        "duvarIsciligi": "kotu",
+        "mevcutHasar": true,
+        "plan": "duzensiz",
+        "duvarMiktari": "az",
+        "yatayHatil": "duvarUstu",
+        "boslukDuzeni": "azDuzenli",
+        "cepheKatFarki": false,
+        "yumusakKat": false,
+        "doseme": "ahsap",
+        "harc": "camur",
+        "duvarDuvar": "kotu",
+        "duvarDoseme": "iyi",
+        "cati": "toprak",
+        "nizam": "ayrik"
+      },
+      "beklenen": {
+        "bolgeler": ["III", "III"],
+        "pp": [100, 100],
+        "bant": "dusuk"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "0.416",
+        "zemin": "ZE",
+        "bant": ["0.72", "1.25"]
+      },
+      "cevaplar": {
+        "kat": 5,
+        "sistem": "BACP",
+        "kalite": "orta",
+        "yumusakKat": true,
+        "agirCikma": "bilmiyorum",
+        "duseydeDuzensizlik": true,
+        "plandaDuzensizlik": true,
+        "kisaKolon": true,
+        "zeminEgimi": true,
+        "nizam": "ayrik"
+      },
+      "beklenen": {
+        "bolgeler": ["II", "III"],
+        "pp": [27, 87],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "0.855",
+        "zemin": "ZB",
+        "bant": ["0.52", "0.97"]
+      },
+      "cevaplar": {
+        "kat": 2,
+        "tur": "bilmiyorum",
+        "malzemeKalitesi": "iyi",
+        "duvarIsciligi": "kotu",
+        "mevcutHasar": true,
+        "plan": "duzenli",
+        "duvarMiktari": "cok",
+        "yatayHatil": "duvarUstu",
+        "boslukDuzeni": "duzenli",
+        "cepheKatFarki": true,
+        "yumusakKat": true,
+        "doseme": "volto",
+        "harc": "yok",
+        "duvarDuvar": "iyi",
+        "duvarDoseme": "bilmiyorum",
+        "cati": "kiremit",
+        "nizam": "farkli-kenar"
+      },
+      "beklenen": {
+        "bolgeler": ["II", "III"],
+        "pp": [65, 75],
+        "bant": "orta"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "tdth",
+        "ss": "1.0",
+        "zemin": "ZE"
+      },
+      "cevaplar": {
+        "kat": 6,
+        "sistem": "BACP",
+        "kalite": "iyi",
+        "yumusakKat": false,
+        "agirCikma": true,
+        "duseydeDuzensizlik": true,
+        "plandaDuzensizlik": true,
+        "kisaKolon": true,
+        "zeminEgimi": false,
+        "nizam": "ayrik"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "I"],
+        "pp": [45, 45],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "0.211",
+        "zemin": "ZA",
+        "bant": ["0.72", "1.34"]
+      },
+      "cevaplar": {
+        "kat": 3,
+        "tur": "karma",
+        "malzemeKalitesi": "bilmiyorum",
+        "duvarIsciligi": "orta",
+        "mevcutHasar": false,
+        "plan": "asiriDuzensiz",
+        "duvarMiktari": "az",
+        "yatayHatil": "yok",
+        "boslukDuzeni": "bilmiyorum",
+        "cepheKatFarki": false,
+        "yumusakKat": true,
+        "doseme": "ahsap",
+        "harc": "cimento",
+        "duvarDuvar": "iyi",
+        "duvarDoseme": "bilmiyorum",
+        "cati": "toprak",
+        "nizam": "farkli-kenar"
+      },
+      "beklenen": {
+        "bolgeler": ["IV", "IV"],
+        "pp": [5, 35],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "0.777",
+        "zemin": "ZC",
+        "bant": ["0.72", "1.25"]
+      },
+      "cevaplar": {
+        "kat": 7,
+        "sistem": "BACP",
+        "kalite": "iyi",
+        "yumusakKat": true,
+        "agirCikma": true,
+        "duseydeDuzensizlik": false,
+        "plandaDuzensizlik": false,
+        "kisaKolon": false,
+        "zeminEgimi": false,
+        "nizam": "farkli-kenar"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "II"],
+        "pp": [30, 45],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "tdth",
+        "ss": "1.405",
+        "zemin": "ZB"
+      },
+      "cevaplar": {
+        "kat": 4,
+        "tur": "donatili",
+        "malzemeKalitesi": "orta",
+        "duvarIsciligi": "iyi",
+        "mevcutHasar": true,
+        "plan": "duzenli",
+        "duvarMiktari": "cok",
+        "yatayHatil": "yok",
+        "boslukDuzeni": "duzensiz",
+        "cepheKatFarki": true,
+        "yumusakKat": false,
+        "doseme": "ahsap",
+        "harc": "yok",
+        "duvarDuvar": "iyi",
+        "duvarDoseme": "kotu",
+        "cati": "beton",
+        "nizam": "ayni-kenar"
+      },
+      "beklenen": {
+        "bolgeler": ["II", "II"],
+        "pp": [90, 90],
+        "bant": "orta"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "0.5",
+        "zemin": "bilmiyorum",
+        "bant": ["0.52", "0.97"]
+      },
+      "cevaplar": {
+        "kat": 1,
+        "sistem": "bilmiyorum",
+        "kalite": "iyi",
+        "yumusakKat": true,
+        "agirCikma": "bilmiyorum",
+        "duseydeDuzensizlik": false,
+        "plandaDuzensizlik": false,
+        "kisaKolon": false,
+        "zeminEgimi": false,
+        "nizam": "bilmiyorum"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "II"],
+        "pp": [55, 110],
+        "bant": "orta"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "1.699",
+        "zemin": "ZC",
+        "bant": ["0.72", "1.25"]
+      },
+      "cevaplar": {
+        "kat": 5,
+        "tur": "kusatilmis",
+        "malzemeKalitesi": "orta",
+        "duvarIsciligi": "orta",
+        "mevcutHasar": true,
+        "plan": "asiriDuzensiz",
+        "duvarMiktari": "bilmiyorum",
+        "yatayHatil": "bilmiyorum",
+        "boslukDuzeni": "duzenli",
+        "cepheKatFarki": false,
+        "yumusakKat": true,
+        "doseme": "volto",
+        "harc": "kirec",
+        "duvarDuvar": "bilmiyorum",
+        "duvarDoseme": "kotu",
+        "cati": "bilmiyorum",
+        "nizam": "farkli-kenar"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "I"],
+        "pp": [-35, 10],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "tdth",
+        "ss": "1.395",
+        "zemin": "ZA"
+      },
+      "cevaplar": {
+        "kat": 2,
+        "sistem": "BAC",
+        "kalite": "bilmiyorum",
+        "yumusakKat": true,
+        "agirCikma": "bilmiyorum",
+        "duseydeDuzensizlik": true,
+        "plandaDuzensizlik": false,
+        "kisaKolon": false,
+        "zeminEgimi": false,
+        "nizam": "ayni-kenar"
+      },
+      "beklenen": {
+        "bolgeler": ["II", "II"],
+        "pp": [65, 95],
+        "bant": "orta"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "1.041",
+        "zemin": "ZB",
+        "bant": ["0.52", "0.97"]
+      },
+      "cevaplar": {
+        "kat": 1,
+        "tur": "donatili",
+        "malzemeKalitesi": "bilmiyorum",
+        "duvarIsciligi": "kotu",
+        "mevcutHasar": true,
+        "plan": "asiriDuzensiz",
+        "duvarMiktari": "az",
+        "yatayHatil": "pencereUstu",
+        "boslukDuzeni": "azDuzenli",
+        "cepheKatFarki": true,
+        "yumusakKat": false,
+        "doseme": "ahsap",
+        "harc": "cimento",
+        "duvarDuvar": "kotu",
+        "duvarDoseme": "kotu",
+        "cati": "toprak",
+        "nizam": "bilmiyorum"
+      },
+      "beklenen": {
+        "bolgeler": ["II", "III"],
+        "pp": [90, 120],
+        "bant": "orta"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "0.5",
+        "zemin": "ZC",
+        "bant": ["0.72", "1.34"]
+      },
+      "cevaplar": {
+        "kat": 3,
+        "sistem": "BAC",
+        "kalite": "orta",
+        "yumusakKat": "bilmiyorum",
+        "agirCikma": "bilmiyorum",
+        "duseydeDuzensizlik": true,
+        "plandaDuzensizlik": false,
+        "kisaKolon": true,
+        "zeminEgimi": "bilmiyorum",
+        "nizam": "ayni-kenar"
+      },
+      "beklenen": {
+        "bolgeler": ["II", "IV"],
+        "pp": [22, 135],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "tdth",
+        "ss": "0.202",
+        "zemin": "ZC"
+      },
+      "cevaplar": {
+        "kat": 2,
+        "tur": "donatisiz",
+        "malzemeKalitesi": "iyi",
+        "duvarIsciligi": "bilmiyorum",
+        "mevcutHasar": true,
+        "plan": "asiriDuzensiz",
+        "duvarMiktari": "az",
+        "yatayHatil": "yok",
+        "boslukDuzeni": "bilmiyorum",
+        "cepheKatFarki": "bilmiyorum",
+        "yumusakKat": true,
+        "doseme": "bilmiyorum",
+        "harc": "bilmiyorum",
+        "duvarDuvar": "kotu",
+        "duvarDoseme": "iyi",
+        "cati": "kiremit",
+        "nizam": "farkli-orta"
+      },
+      "beklenen": {
+        "bolgeler": ["IV", "IV"],
+        "pp": [35, 70],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "0.826",
+        "zemin": "ZC",
+        "bant": ["0.72", "1.34"]
+      },
+      "cevaplar": {
+        "kat": 4,
+        "sistem": "BAC",
+        "kalite": "orta",
+        "yumusakKat": "bilmiyorum",
+        "agirCikma": true,
+        "duseydeDuzensizlik": true,
+        "plandaDuzensizlik": false,
+        "kisaKolon": false,
+        "zeminEgimi": false,
+        "nizam": "ayni-orta"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "II"],
+        "pp": [-20, 30],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "0.764",
+        "zemin": "ZD",
+        "bant": ["0.72", "1.25"]
+      },
+      "cevaplar": {
+        "kat": 3,
+        "tur": "donatisiz",
+        "malzemeKalitesi": "kotu",
+        "duvarIsciligi": "kotu",
+        "mevcutHasar": false,
+        "plan": "duzensiz",
+        "duvarMiktari": "bilmiyorum",
+        "yatayHatil": "pencereUstu",
+        "boslukDuzeni": "azDuzenli",
+        "cepheKatFarki": false,
+        "yumusakKat": true,
+        "doseme": "ahsap",
+        "harc": "bilmiyorum",
+        "duvarDuvar": "kotu",
+        "duvarDoseme": "iyi",
+        "cati": "toprak",
+        "nizam": "bilmiyorum"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "II"],
+        "pp": [-10, 40],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "tdth",
+        "ss": "1.0",
+        "zemin": "ZD"
+      },
+      "cevaplar": {
+        "kat": 5,
+        "sistem": "BAC",
+        "kalite": "orta",
+        "yumusakKat": false,
+        "agirCikma": true,
+        "duseydeDuzensizlik": true,
+        "plandaDuzensizlik": false,
+        "kisaKolon": true,
+        "zeminEgimi": false,
+        "nizam": "ayrik"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "I"],
+        "pp": [-15, -15],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "1.269",
+        "zemin": "ZC",
+        "bant": ["0.72", "1.25"]
+      },
+      "cevaplar": {
+        "kat": 4,
+        "tur": "donatisiz",
+        "malzemeKalitesi": "iyi",
+        "duvarIsciligi": "kotu",
+        "mevcutHasar": false,
+        "plan": "duzenli",
+        "duvarMiktari": "orta",
+        "yatayHatil": "bilmiyorum",
+        "boslukDuzeni": "azDuzenli",
+        "cepheKatFarki": true,
+        "yumusakKat": true,
+        "doseme": "bilmiyorum",
+        "harc": "kirec",
+        "duvarDuvar": "kotu",
+        "duvarDoseme": "kotu",
+        "cati": "kiremit",
+        "nizam": "ayni-orta"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "I"],
+        "pp": [20, 25],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "0.521",
+        "zemin": "bilmiyorum",
+        "bant": ["0.52", "0.97"]
+      },
+      "cevaplar": {
+        "kat": 6,
+        "sistem": "BAC",
+        "kalite": "kotu",
+        "yumusakKat": true,
+        "agirCikma": false,
+        "duseydeDuzensizlik": true,
+        "plandaDuzensizlik": false,
+        "kisaKolon": true,
+        "zeminEgimi": false,
+        "nizam": "bilmiyorum"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "II"],
+        "pp": [-75, -45],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "tdth",
+        "ss": "0.807",
+        "zemin": "ZB"
+      },
+      "cevaplar": {
+        "kat": 5,
+        "tur": "karma",
+        "malzemeKalitesi": "iyi",
+        "duvarIsciligi": "kotu",
+        "mevcutHasar": true,
+        "plan": "asiriDuzensiz",
+        "duvarMiktari": "cok",
+        "yatayHatil": "duvarUstu",
+        "boslukDuzeni": "duzenli",
+        "cepheKatFarki": false,
+        "yumusakKat": false,
+        "doseme": "volto",
+        "harc": "kirec",
+        "duvarDuvar": "kotu",
+        "duvarDoseme": "iyi",
+        "cati": "kiremit",
+        "nizam": "ayrik"
+      },
+      "beklenen": {
+        "bolgeler": ["IV", "IV"],
+        "pp": [25, 25],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "1.0",
+        "zemin": "ZE",
+        "bant": ["0.72", "1.25"]
+      },
+      "cevaplar": {
+        "kat": 7,
+        "sistem": "BACP",
+        "kalite": "kotu",
+        "yumusakKat": true,
+        "agirCikma": true,
+        "duseydeDuzensizlik": true,
+        "plandaDuzensizlik": false,
+        "kisaKolon": false,
+        "zeminEgimi": "bilmiyorum",
+        "nizam": "farkli-kenar"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "I"],
+        "pp": [-48, -45],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "1.353",
+        "zemin": "ZB",
+        "bant": ["0.72", "1.25"]
+      },
+      "cevaplar": {
+        "kat": 1,
+        "tur": "karma",
+        "malzemeKalitesi": "kotu",
+        "duvarIsciligi": "iyi",
+        "mevcutHasar": true,
+        "plan": "duzensiz",
+        "duvarMiktari": "bilmiyorum",
+        "yatayHatil": "pencereUstu",
+        "boslukDuzeni": "azDuzenli",
+        "cepheKatFarki": false,
+        "yumusakKat": true,
+        "doseme": "betonarme",
+        "harc": "kirec",
+        "duvarDuvar": "kotu",
+        "duvarDoseme": "kotu",
+        "cati": "beton",
+        "nizam": "farkli-orta"
+      },
+      "beklenen": {
+        "bolgeler": ["II", "III"],
+        "pp": [65, 75],
+        "bant": "orta"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "tdth",
+        "ss": "0.793",
+        "zemin": "ZC"
+      },
+      "cevaplar": {
+        "kat": 1,
+        "sistem": "bilmiyorum",
+        "kalite": "iyi",
+        "yumusakKat": false,
+        "agirCikma": false,
+        "duseydeDuzensizlik": true,
+        "plandaDuzensizlik": "bilmiyorum",
+        "kisaKolon": true,
+        "zeminEgimi": false,
+        "nizam": "ayni-orta"
+      },
+      "beklenen": {
+        "bolgeler": ["II", "II"],
+        "pp": [105, 110],
+        "bant": "dusuk"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "1.552",
+        "zemin": "ZD",
+        "bant": ["0.72", "1.25"]
+      },
+      "cevaplar": {
+        "kat": 2,
+        "tur": "donatili",
+        "malzemeKalitesi": "kotu",
+        "duvarIsciligi": "kotu",
+        "mevcutHasar": true,
+        "plan": "duzensiz",
+        "duvarMiktari": "orta",
+        "yatayHatil": "yok",
+        "boslukDuzeni": "azDuzenli",
+        "cepheKatFarki": true,
+        "yumusakKat": "bilmiyorum",
+        "doseme": "betonarme",
+        "harc": "camur",
+        "duvarDuvar": "kotu",
+        "duvarDoseme": "kotu",
+        "cati": "kiremit",
+        "nizam": "ayrik"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "I"],
+        "pp": [80, 85],
+        "bant": "orta"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "0.5",
+        "zemin": "ZA",
+        "bant": ["0.52", "0.97"]
+      },
+      "cevaplar": {
+        "kat": 2,
+        "sistem": "bilmiyorum",
+        "kalite": "iyi",
+        "yumusakKat": "bilmiyorum",
+        "agirCikma": true,
+        "duseydeDuzensizlik": false,
+        "plandaDuzensizlik": "bilmiyorum",
+        "kisaKolon": "bilmiyorum",
+        "zeminEgimi": false,
+        "nizam": "ayrik"
+      },
+      "beklenen": {
+        "bolgeler": ["III", "IV"],
+        "pp": [130, 185],
+        "bant": "dusuk"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "tdth",
+        "ss": "1.236",
+        "zemin": "bilmiyorum"
+      },
+      "cevaplar": {
+        "kat": 3,
+        "tur": "karma",
+        "malzemeKalitesi": "kotu",
+        "duvarIsciligi": "kotu",
+        "mevcutHasar": "bilmiyorum",
+        "plan": "duzensiz",
+        "duvarMiktari": "bilmiyorum",
+        "yatayHatil": "duvarUstu",
+        "boslukDuzeni": "azDuzenli",
+        "cepheKatFarki": false,
+        "yumusakKat": "bilmiyorum",
+        "doseme": "volto",
+        "harc": "cimento",
+        "duvarDuvar": "kotu",
+        "duvarDoseme": "kotu",
+        "cati": "kiremit",
+        "nizam": "ayni-kenar"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "I"],
+        "pp": [0, 30],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "1.178",
+        "zemin": "ZA",
+        "bant": ["0.52", "0.97"]
+      },
+      "cevaplar": {
+        "kat": 3,
+        "sistem": "BAC",
+        "kalite": "kotu",
+        "yumusakKat": true,
+        "agirCikma": false,
+        "duseydeDuzensizlik": false,
+        "plandaDuzensizlik": true,
+        "kisaKolon": true,
+        "zeminEgimi": false,
+        "nizam": "ayni-kenar"
+      },
+      "beklenen": {
+        "bolgeler": ["II", "III"],
+        "pp": [35, 75],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "0.856",
+        "zemin": "ZE",
+        "bant": ["0.52", "0.97"]
+      },
+      "cevaplar": {
+        "kat": 4,
+        "tur": "donatisiz",
+        "malzemeKalitesi": "kotu",
+        "duvarIsciligi": "iyi",
+        "mevcutHasar": true,
+        "plan": "asiriDuzensiz",
+        "duvarMiktari": "cok",
+        "yatayHatil": "duvarUstu",
+        "boslukDuzeni": "bilmiyorum",
+        "cepheKatFarki": false,
+        "yumusakKat": "bilmiyorum",
+        "doseme": "betonarme",
+        "harc": "yok",
+        "duvarDuvar": "kotu",
+        "duvarDoseme": "kotu",
+        "cati": "kiremit",
+        "nizam": "bilmiyorum"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "I"],
+        "pp": [-25, 15],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "tdth",
+        "ss": "0.5",
+        "zemin": "bilmiyorum"
+      },
+      "cevaplar": {
+        "kat": 4,
+        "sistem": "BAC",
+        "kalite": "kotu",
+        "yumusakKat": false,
+        "agirCikma": false,
+        "duseydeDuzensizlik": false,
+        "plandaDuzensizlik": false,
+        "kisaKolon": false,
+        "zeminEgimi": false,
+        "nizam": "ayni-kenar"
+      },
+      "beklenen": {
+        "bolgeler": ["II", "II"],
+        "pp": [50, 50],
+        "bant": "orta"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "1.605",
+        "zemin": "ZD",
+        "bant": ["0.72", "1.14"]
+      },
+      "cevaplar": {
+        "kat": 5,
+        "tur": "kusatilmis",
+        "malzemeKalitesi": "orta",
+        "duvarIsciligi": "kotu",
+        "mevcutHasar": false,
+        "plan": "bilmiyorum",
+        "duvarMiktari": "orta",
+        "yatayHatil": "yok",
+        "boslukDuzeni": "duzenli",
+        "cepheKatFarki": true,
+        "yumusakKat": "bilmiyorum",
+        "doseme": "volto",
+        "harc": "kirec",
+        "duvarDuvar": "kotu",
+        "duvarDoseme": "kotu",
+        "cati": "beton",
+        "nizam": "farkli-orta"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "I"],
+        "pp": [-10, 40],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "1.378",
+        "zemin": "bilmiyorum",
+        "bant": ["0.72", "1.34"]
+      },
+      "cevaplar": {
+        "kat": 5,
+        "sistem": "BAC",
+        "kalite": "kotu",
+        "yumusakKat": false,
+        "agirCikma": true,
+        "duseydeDuzensizlik": true,
+        "plandaDuzensizlik": false,
+        "kisaKolon": false,
+        "zeminEgimi": true,
+        "nizam": "ayni-orta"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "I"],
+        "pp": [-38, -38],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "tdth",
+        "ss": "1.014",
+        "zemin": "ZE"
+      },
+      "cevaplar": {
+        "kat": 1,
+        "tur": "kusatilmis",
+        "malzemeKalitesi": "bilmiyorum",
+        "duvarIsciligi": "bilmiyorum",
+        "mevcutHasar": true,
+        "plan": "bilmiyorum",
+        "duvarMiktari": "cok",
+        "yatayHatil": "yok",
+        "boslukDuzeni": "duzensiz",
+        "cepheKatFarki": "bilmiyorum",
+        "yumusakKat": true,
+        "doseme": "ahsap",
+        "harc": "yok",
+        "duvarDuvar": "kotu",
+        "duvarDoseme": "kotu",
+        "cati": "toprak",
+        "nizam": "farkli-kenar"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "I"],
+        "pp": [55, 100],
+        "bant": "orta"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "1.0",
+        "zemin": "ZA",
+        "bant": ["0.72", "1.14"]
+      },
+      "cevaplar": {
+        "kat": 6,
+        "sistem": "BACP",
+        "kalite": "orta",
+        "yumusakKat": "bilmiyorum",
+        "agirCikma": false,
+        "duseydeDuzensizlik": true,
+        "plandaDuzensizlik": true,
+        "kisaKolon": "bilmiyorum",
+        "zeminEgimi": false,
+        "nizam": "farkli-kenar"
+      },
+      "beklenen": {
+        "bolgeler": ["II", "IV"],
+        "pp": [15, 95],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "0.526",
+        "zemin": "ZE",
+        "bant": ["0.52", "0.97"]
+      },
+      "cevaplar": {
+        "kat": 2,
+        "tur": "donatili",
+        "malzemeKalitesi": "iyi",
+        "duvarIsciligi": "bilmiyorum",
+        "mevcutHasar": true,
+        "plan": "duzensiz",
+        "duvarMiktari": "cok",
+        "yatayHatil": "yok",
+        "boslukDuzeni": "duzenli",
+        "cepheKatFarki": "bilmiyorum",
+        "yumusakKat": true,
+        "doseme": "ahsap",
+        "harc": "yok",
+        "duvarDuvar": "kotu",
+        "duvarDoseme": "kotu",
+        "cati": "toprak",
+        "nizam": "farkli-orta"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "II"],
+        "pp": [95, 120],
+        "bant": "orta"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "tdth",
+        "ss": "1.013",
+        "zemin": "ZC"
+      },
+      "cevaplar": {
+        "kat": 7,
+        "sistem": "BACP",
+        "kalite": "iyi",
+        "yumusakKat": true,
+        "agirCikma": true,
+        "duseydeDuzensizlik": "bilmiyorum",
+        "plandaDuzensizlik": false,
+        "kisaKolon": false,
+        "zeminEgimi": true,
+        "nizam": "farkli-orta"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "I"],
+        "pp": [22, 37],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "0.885",
+        "zemin": "bilmiyorum",
+        "bant": ["0.52", "0.97"]
+      },
+      "cevaplar": {
+        "kat": 3,
+        "tur": "donatili",
+        "malzemeKalitesi": "kotu",
+        "duvarIsciligi": "kotu",
+        "mevcutHasar": true,
+        "plan": "duzensiz",
+        "duvarMiktari": "az",
+        "yatayHatil": "duvarUstu",
+        "boslukDuzeni": "duzensiz",
+        "cepheKatFarki": false,
+        "yumusakKat": "bilmiyorum",
+        "doseme": "ahsap",
+        "harc": "yok",
+        "duvarDuvar": "iyi",
+        "duvarDoseme": "iyi",
+        "cati": "bilmiyorum",
+        "nizam": "farkli-orta"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "I"],
+        "pp": [55, 70],
+        "bant": "orta"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "1.0",
+        "zemin": "ZE",
+        "bant": ["0.52", "0.97"]
+      },
+      "cevaplar": {
+        "kat": 1,
+        "sistem": "BACP",
+        "kalite": "orta",
+        "yumusakKat": true,
+        "agirCikma": true,
+        "duseydeDuzensizlik": "bilmiyorum",
+        "plandaDuzensizlik": true,
+        "kisaKolon": false,
+        "zeminEgimi": false,
+        "nizam": "ayni-kenar"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "I"],
+        "pp": [140, 145],
+        "bant": "dusuk"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "tdth",
+        "ss": "0.495",
+        "zemin": "ZC"
+      },
+      "cevaplar": {
+        "kat": 4,
+        "tur": "bilmiyorum",
+        "malzemeKalitesi": "bilmiyorum",
+        "duvarIsciligi": "orta",
+        "mevcutHasar": false,
+        "plan": "duzensiz",
+        "duvarMiktari": "cok",
+        "yatayHatil": "pencereUstu",
+        "boslukDuzeni": "bilmiyorum",
+        "cepheKatFarki": "bilmiyorum",
+        "yumusakKat": "bilmiyorum",
+        "doseme": "ahsap",
+        "harc": "kirec",
+        "duvarDuvar": "kotu",
+        "duvarDoseme": "kotu",
+        "cati": "sac",
+        "nizam": "ayni-orta"
+      },
+      "beklenen": {
+        "bolgeler": ["III", "III"],
+        "pp": [5, 60],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "0.457",
+        "zemin": "bilmiyorum",
+        "bant": ["0.72", "1.34"]
+      },
+      "cevaplar": {
+        "kat": 2,
+        "sistem": "bilmiyorum",
+        "kalite": "iyi",
+        "yumusakKat": false,
+        "agirCikma": false,
+        "duseydeDuzensizlik": false,
+        "plandaDuzensizlik": false,
+        "kisaKolon": "bilmiyorum",
+        "zeminEgimi": false,
+        "nizam": "bilmiyorum"
+      },
+      "beklenen": {
+        "bolgeler": ["II", "III"],
+        "pp": [100, 160],
+        "bant": "dusuk"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "0.881",
+        "zemin": "ZB",
+        "bant": ["0.52", "0.97"]
+      },
+      "cevaplar": {
+        "kat": 5,
+        "tur": "karma",
+        "malzemeKalitesi": "bilmiyorum",
+        "duvarIsciligi": "kotu",
+        "mevcutHasar": true,
+        "plan": "bilmiyorum",
+        "duvarMiktari": "az",
+        "yatayHatil": "bilmiyorum",
+        "boslukDuzeni": "azDuzenli",
+        "cepheKatFarki": false,
+        "yumusakKat": "bilmiyorum",
+        "doseme": "ahsap",
+        "harc": "camur",
+        "duvarDuvar": "kotu",
+        "duvarDoseme": "kotu",
+        "cati": "kiremit",
+        "nizam": "ayrik"
+      },
+      "beklenen": {
+        "bolgeler": ["II", "III"],
+        "pp": [-60, 15],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "tdth",
+        "ss": "1.25",
+        "zemin": "bilmiyorum"
+      },
+      "cevaplar": {
+        "kat": 3,
+        "sistem": "BAC",
+        "kalite": "orta",
+        "yumusakKat": false,
+        "agirCikma": false,
+        "duseydeDuzensizlik": false,
+        "plandaDuzensizlik": true,
+        "kisaKolon": true,
+        "zeminEgimi": false,
+        "nizam": "farkli-orta"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "I"],
+        "pp": [50, 50],
+        "bant": "orta"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "1.551",
+        "zemin": "ZE",
+        "bant": ["0.72", "1.14"]
+      },
+      "cevaplar": {
+        "kat": 1,
+        "tur": "karma",
+        "malzemeKalitesi": "kotu",
+        "duvarIsciligi": "kotu",
+        "mevcutHasar": true,
+        "plan": "duzenli",
+        "duvarMiktari": "orta",
+        "yatayHatil": "pencereUstu",
+        "boslukDuzeni": "duzensiz",
+        "cepheKatFarki": true,
+        "yumusakKat": true,
+        "doseme": "ahsap",
+        "harc": "bilmiyorum",
+        "duvarDuvar": "bilmiyorum",
+        "duvarDoseme": "bilmiyorum",
+        "cati": "toprak",
+        "nizam": "bilmiyorum"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "I"],
+        "pp": [35, 55],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "0.482",
+        "zemin": "ZC",
+        "bant": ["0.72", "1.25"]
+      },
+      "cevaplar": {
+        "kat": 4,
+        "sistem": "BACP",
+        "kalite": "iyi",
+        "yumusakKat": true,
+        "agirCikma": false,
+        "duseydeDuzensizlik": true,
+        "plandaDuzensizlik": "bilmiyorum",
+        "kisaKolon": "bilmiyorum",
+        "zeminEgimi": false,
+        "nizam": "farkli-kenar"
+      },
+      "beklenen": {
+        "bolgeler": ["II", "III"],
+        "pp": [90, 145],
+        "bant": "orta"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "tdth",
+        "ss": "1.210",
+        "zemin": "bilmiyorum"
+      },
+      "cevaplar": {
+        "kat": 2,
+        "tur": "karma",
+        "malzemeKalitesi": "bilmiyorum",
+        "duvarIsciligi": "orta",
+        "mevcutHasar": true,
+        "plan": "bilmiyorum",
+        "duvarMiktari": "az",
+        "yatayHatil": "duvarUstu",
+        "boslukDuzeni": "duzensiz",
+        "cepheKatFarki": true,
+        "yumusakKat": false,
+        "doseme": "volto",
+        "harc": "camur",
+        "duvarDuvar": "kotu",
+        "duvarDoseme": "kotu",
+        "cati": "toprak",
+        "nizam": "farkli-kenar"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "I"],
+        "pp": [-5, 35],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "0.625",
+        "zemin": "ZC",
+        "bant": ["0.72", "1.25"]
+      },
+      "cevaplar": {
+        "kat": 5,
+        "sistem": "BACP",
+        "kalite": "orta",
+        "yumusakKat": false,
+        "agirCikma": false,
+        "duseydeDuzensizlik": false,
+        "plandaDuzensizlik": false,
+        "kisaKolon": "bilmiyorum",
+        "zeminEgimi": "bilmiyorum",
+        "nizam": "ayni-orta"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "III"],
+        "pp": [92, 150],
+        "bant": "orta"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "0.831",
+        "zemin": "ZD",
+        "bant": ["0.72", "1.34"]
+      },
+      "cevaplar": {
+        "kat": 3,
+        "tur": "donatili",
+        "malzemeKalitesi": "bilmiyorum",
+        "duvarIsciligi": "iyi",
+        "mevcutHasar": true,
+        "plan": "duzenli",
+        "duvarMiktari": "az",
+        "yatayHatil": "duvarUstu",
+        "boslukDuzeni": "duzenli",
+        "cepheKatFarki": true,
+        "yumusakKat": true,
+        "doseme": "ahsap",
+        "harc": "kirec",
+        "duvarDuvar": "kotu",
+        "duvarDoseme": "bilmiyorum",
+        "cati": "sac",
+        "nizam": "ayni-orta"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "II"],
+        "pp": [85, 115],
+        "bant": "orta"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "tdth",
+        "ss": "1.672",
+        "zemin": "ZC"
+      },
+      "cevaplar": {
+        "kat": 6,
+        "sistem": "BACP",
+        "kalite": "bilmiyorum",
+        "yumusakKat": true,
+        "agirCikma": "bilmiyorum",
+        "duseydeDuzensizlik": true,
+        "plandaDuzensizlik": true,
+        "kisaKolon": true,
+        "zeminEgimi": true,
+        "nizam": "farkli-orta"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "I"],
+        "pp": [-53, 37],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "1.282",
+        "zemin": "ZB",
+        "bant": ["0.72", "1.14"]
+      },
+      "cevaplar": {
+        "kat": 4,
+        "tur": "bilmiyorum",
+        "malzemeKalitesi": "kotu",
+        "duvarIsciligi": "kotu",
+        "mevcutHasar": true,
+        "plan": "duzensiz",
+        "duvarMiktari": "orta",
+        "yatayHatil": "bilmiyorum",
+        "boslukDuzeni": "duzensiz",
+        "cepheKatFarki": true,
+        "yumusakKat": "bilmiyorum",
+        "doseme": "betonarme",
+        "harc": "bilmiyorum",
+        "duvarDuvar": "iyi",
+        "duvarDoseme": "iyi",
+        "cati": "beton",
+        "nizam": "farkli-orta"
+      },
+      "beklenen": {
+        "bolgeler": ["II", "II"],
+        "pp": [-15, 0],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "0.8",
+        "zemin": "ZA",
+        "bant": ["0.72", "1.34"]
+      },
+      "cevaplar": {
+        "kat": 7,
+        "sistem": "BACP",
+        "kalite": "kotu",
+        "yumusakKat": "bilmiyorum",
+        "agirCikma": true,
+        "duseydeDuzensizlik": false,
+        "plandaDuzensizlik": "bilmiyorum",
+        "kisaKolon": false,
+        "zeminEgimi": true,
+        "nizam": "ayni-kenar"
+      },
+      "beklenen": {
+        "bolgeler": ["III", "IV"],
+        "pp": [2, 62],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "tdth",
+        "ss": "1.144",
+        "zemin": "ZB"
+      },
+      "cevaplar": {
+        "kat": 5,
+        "tur": "donatili",
+        "malzemeKalitesi": "iyi",
+        "duvarIsciligi": "iyi",
+        "mevcutHasar": true,
+        "plan": "duzenli",
+        "duvarMiktari": "az",
+        "yatayHatil": "pencereUstu",
+        "boslukDuzeni": "duzensiz",
+        "cepheKatFarki": false,
+        "yumusakKat": true,
+        "doseme": "bilmiyorum",
+        "harc": "kirec",
+        "duvarDuvar": "bilmiyorum",
+        "duvarDoseme": "iyi",
+        "cati": "beton",
+        "nizam": "bilmiyorum"
+      },
+      "beklenen": {
+        "bolgeler": ["II", "II"],
+        "pp": [55, 75],
+        "bant": "orta"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "0.460",
+        "zemin": "ZC",
+        "bant": ["0.72", "1.25"]
+      },
+      "cevaplar": {
+        "kat": 1,
+        "sistem": "BACP",
+        "kalite": "orta",
+        "yumusakKat": true,
+        "agirCikma": false,
+        "duseydeDuzensizlik": "bilmiyorum",
+        "plandaDuzensizlik": false,
+        "kisaKolon": true,
+        "zeminEgimi": false,
+        "nizam": "ayrik"
+      },
+      "beklenen": {
+        "bolgeler": ["II", "IV"],
+        "pp": [190, 270],
+        "bant": "dusuk"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "0.503",
+        "zemin": "ZC",
+        "bant": ["0.72", "1.14"]
+      },
+      "cevaplar": {
+        "kat": 1,
+        "tur": "kusatilmis",
+        "malzemeKalitesi": "orta",
+        "duvarIsciligi": "bilmiyorum",
+        "mevcutHasar": false,
+        "plan": "asiriDuzensiz",
+        "duvarMiktari": "az",
+        "yatayHatil": "yok",
+        "boslukDuzeni": "bilmiyorum",
+        "cepheKatFarki": true,
+        "yumusakKat": true,
+        "doseme": "ahsap",
+        "harc": "camur",
+        "duvarDuvar": "kotu",
+        "duvarDoseme": "kotu",
+        "cati": "sac",
+        "nizam": "ayni-orta"
+      },
+      "beklenen": {
+        "bolgeler": ["II", "III"],
+        "pp": [90, 100],
+        "bant": "orta"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "tdth",
+        "ss": "0.9375",
+        "zemin": "bilmiyorum"
+      },
+      "cevaplar": {
+        "kat": 2,
+        "sistem": "BACP",
+        "kalite": "iyi",
+        "yumusakKat": true,
+        "agirCikma": false,
+        "duseydeDuzensizlik": false,
+        "plandaDuzensizlik": "bilmiyorum",
+        "kisaKolon": "bilmiyorum",
+        "zeminEgimi": true,
+        "nizam": "ayni-orta"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "I"],
+        "pp": [167, 177],
+        "bant": "dusuk"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "1.346",
+        "zemin": "ZD",
+        "bant": ["0.72", "1.25"]
+      },
+      "cevaplar": {
+        "kat": 2,
+        "tur": "donatili",
+        "malzemeKalitesi": "kotu",
+        "duvarIsciligi": "kotu",
+        "mevcutHasar": false,
+        "plan": "asiriDuzensiz",
+        "duvarMiktari": "cok",
+        "yatayHatil": "pencereUstu",
+        "boslukDuzeni": "bilmiyorum",
+        "cepheKatFarki": "bilmiyorum",
+        "yumusakKat": true,
+        "doseme": "betonarme",
+        "harc": "cimento",
+        "duvarDuvar": "iyi",
+        "duvarDoseme": "iyi",
+        "cati": "beton",
+        "nizam": "ayrik"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "I"],
+        "pp": [90, 105],
+        "bant": "orta"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "1.606",
+        "zemin": "bilmiyorum",
+        "bant": ["0.72", "1.34"]
+      },
+      "cevaplar": {
+        "kat": 3,
+        "sistem": "bilmiyorum",
+        "kalite": "iyi",
+        "yumusakKat": true,
+        "agirCikma": "bilmiyorum",
+        "duseydeDuzensizlik": "bilmiyorum",
+        "plandaDuzensizlik": true,
+        "kisaKolon": true,
+        "zeminEgimi": true,
+        "nizam": "farkli-orta"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "I"],
+        "pp": [7, 37],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "tdth",
+        "ss": "0.534",
+        "zemin": "ZE"
+      },
+      "cevaplar": {
+        "kat": 3,
+        "tur": "donatisiz",
+        "malzemeKalitesi": "iyi",
+        "duvarIsciligi": "kotu",
+        "mevcutHasar": true,
+        "plan": "duzenli",
+        "duvarMiktari": "az",
+        "yatayHatil": "bilmiyorum",
+        "boslukDuzeni": "azDuzenli",
+        "cepheKatFarki": false,
+        "yumusakKat": false,
+        "doseme": "ahsap",
+        "harc": "yok",
+        "duvarDuvar": "bilmiyorum",
+        "duvarDoseme": "iyi",
+        "cati": "sac",
+        "nizam": "ayrik"
+      },
+      "beklenen": {
+        "bolgeler": ["II", "II"],
+        "pp": [45, 60],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "1.0",
+        "zemin": "ZE",
+        "bant": ["0.72", "1.14"]
+      },
+      "cevaplar": {
+        "kat": 4,
+        "sistem": "BACP",
+        "kalite": "kotu",
+        "yumusakKat": false,
+        "agirCikma": false,
+        "duseydeDuzensizlik": false,
+        "plandaDuzensizlik": "bilmiyorum",
+        "kisaKolon": false,
+        "zeminEgimi": true,
+        "nizam": "ayni-kenar"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "I"],
+        "pp": [92, 102],
+        "bant": "orta"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "0.342",
+        "zemin": "ZD",
+        "bant": ["0.52", "0.97"]
+      },
+      "cevaplar": {
+        "kat": 4,
+        "tur": "kusatilmis",
+        "malzemeKalitesi": "orta",
+        "duvarIsciligi": "iyi",
+        "mevcutHasar": true,
+        "plan": "duzensiz",
+        "duvarMiktari": "az",
+        "yatayHatil": "pencereUstu",
+        "boslukDuzeni": "azDuzenli",
+        "cepheKatFarki": "bilmiyorum",
+        "yumusakKat": false,
+        "doseme": "betonarme",
+        "harc": "yok",
+        "duvarDuvar": "kotu",
+        "duvarDoseme": "bilmiyorum",
+        "cati": "bilmiyorum",
+        "nizam": "bilmiyorum"
+      },
+      "beklenen": {
+        "bolgeler": ["II", "III"],
+        "pp": [25, 60],
+        "bant": "yuksek"
+      }
+    },
+    {
+      "yontem": "betonarme",
+      "tehlike": {
+        "kaynak": "tdth",
+        "ss": "0.211",
+        "zemin": "ZA"
+      },
+      "cevaplar": {
+        "kat": 5,
+        "sistem": "BACP",
+        "kalite": "iyi",
+        "yumusakKat": false,
+        "agirCikma": false,
+        "duseydeDuzensizlik": false,
+        "plandaDuzensizlik": false,
+        "kisaKolon": true,
+        "zeminEgimi": true,
+        "nizam": "ayni-kenar"
+      },
+      "beklenen": {
+        "bolgeler": ["IV", "IV"],
+        "pp": [182, 182],
+        "bant": "dusuk"
+      }
+    },
+    {
+      "yontem": "yigma",
+      "tehlike": {
+        "kaynak": "eshm20",
+        "ss": "1.323",
+        "zemin": "ZC",
+        "bant": ["0.52", "0.97"]
+      },
+      "cevaplar": {
+        "kat": 5,
+        "tur": "donatisiz",
+        "malzemeKalitesi": "kotu",
+        "duvarIsciligi": "orta",
+        "mevcutHasar": false,
+        "plan": "duzensiz",
+        "duvarMiktari": "cok",
+        "yatayHatil": "pencereUstu",
+        "boslukDuzeni": "azDuzenli",
+        "cepheKatFarki": true,
+        "yumusakKat": false,
+        "doseme": "ahsap",
+        "harc": "bilmiyorum",
+        "duvarDuvar": "kotu",
+        "duvarDoseme": "kotu",
+        "cati": "toprak",
+        "nizam": "farkli-kenar"
+      },
+      "beklenen": {
+        "bolgeler": ["I", "I"],
+        "pp": [-20, -20],
+        "bant": "yuksek"
+      }
+    }
+  ]
+}
