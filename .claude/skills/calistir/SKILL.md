@@ -7,7 +7,8 @@ description: YapiRisk'i yerelde başlatma, durdurma ve duman testi tarifi. "Uygu
 
 - **Geliştirme:** `npm run dev` → http://localhost:5173 (Vite). Başka port: `npx vite --port 5199 --strictPort`.
 - **Üretim önizlemesi:** `npm run build && npm run preview -- --port 4173 --strictPort` → http://localhost:4173.
-- **Duman testi:** `npm run test:e2e` (Playwright önizlemeyi kendisi başlatır; masaüstü + Pixel 7).
+- **Duman testi:** `npm run test:e2e` (Playwright `dist-e2e`'ye sahte uydu anahtarıyla derleyip kendisi sunar; masaüstü +
+  Pixel 7). Port 4173 doluysa `YAPIRISK_E2E_PORT=4199`.
   İlk kurulumda `npx playwright install chromium`.
 - **Veri paketi:** `cd pipeline && PYTHONIOENCODING=utf-8 uv run python -m yapirisk_pipeline manisa` (ilk çalıştırma
   ~10 dk: EFEHR SA sorguları 70–120 sn, Microsoft ~220 MB; arka planda koş). Ham dosyalar `pipeline/.onbellek/`,

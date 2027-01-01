@@ -3,7 +3,11 @@
 > **Ne bu dosya:** sertifika değil **envanter**. Ölçülen gerçek durum; "yok" yazan satır kusur değil, kayıt.
 > Faz durumu `docs/Roadmap.md`'de; bu dosya son ölçümü tutar.
 
-**Ölçüm tarihi:** 2026-11-25 (yayına hazır turu; önceki: 2026-11-13)
+**Ölçüm tarihi:** 2027-01-01 (kod denetimi; önceki: 2026-11-25)
+
+**2027-01-01 ölçümü:** ayrıntı `docs/denetim-2027-01-01.md`. Vitest 348, pytest 18, Playwright 70 (atlanan yok), `npm audit` 0.
+Ek-A tabloları resmî metinle aynı; bağımsız ikinci hesapla fark yok. Yayından önce yapılacak: **MapTiler anahtarına origin kısıtı**
+(ölçüldü, etkin değil) ve Actions değişkeni. Aşağıdaki bölümler önceki ölçümlerdir.
 
 **Yayına hazır karnesi (2026-11-25):** Kod ✅ · Ürün ✅ · Ön yüz ✅ (vitrin: siniyor) · Belge ✅ · Kapı ✅ (0 yüksek; "Manisa"
 kapsanan il, "Celal Bayar" Çeşme'de mahalle adı, TKGM resmî e-postası: kasıtlı) · Dış: Faz 7 yayın onayı (Pages iş akışı
@@ -38,6 +42,5 @@ Scryne'ın onayını bekliyor, proje geçici olarak dondurulmuş (`.claude/state
 - **Harita riski boyamıyor.** Binalar tek soluk renkte, seçilen bina vurgu renginde; risk bandı yalnız sonuç
   panelinde. Bina başına risk verisi yok (değerlendirme kullanıcının cevaplarından çıkıyor), bu yüzden haritada
   risk katmanı bilerek yok.
-- **`npm audit`:** 2 yüksek, ikisi de `@google/design.md` 0.4.0 → `zod` ^3 zincirinde (yalnız DESIGN.md lint aracı,
-  geliştirme bağımlılığı; yama zod 4'te, üst akım).
+- **`npm audit`:** 0 (2027-01-01; önceki 2 yüksek `@google/design.md` 0.5.0 ile kapandı).
 - **Bilinmeyen adres:** statik sunucu tek sayfa uygulamaya düştüğü için ayrı 404 sayfası yok; harita açılıyor.

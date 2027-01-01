@@ -83,6 +83,8 @@ export default function App() {
     const genis = window.matchMedia('(min-width: 768px)')
     const olc = () => {
       const r = panel.getBoundingClientRect()
+      // Yazdırılırken panel gizlidir; sıfır ölçü harita merkezini kaydırırdı.
+      if (r.width === 0) return
       setBosluk(
         genis.matches
           ? { sol: Math.round(r.right), alt: 0 }

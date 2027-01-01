@@ -40,9 +40,10 @@ değiştirilmez. Kanonik roadmap `docs/Roadmap.md` dışında bir dosyaysa `stat
   sayfa görüntüsü olarak oku: `uv run --with pymupdf` ile PNG'ye çevir, Read'in PDF okuması pdftoppm ister, bu makinede yok) ve ÇŞB 2025
   hızlı yöntemler rehberi.
 - **Git:** yerel kimlik noreply (`218348029+Scryne@users.noreply.github.com`) ayarlı; remote
-  `github.com/Scryne/YapiRisk` (**private**), varsayılan dal `main`. Public'e geçiş yalnız Faz 7'de Scryne'ın açık onayıyla.
+  `github.com/Scryne/YapiRisk` (**public**), varsayılan dal `main`. Site yayında değil: Pages iş akışı kapalı, yalnız Faz 7'de
+  Scryne'ın açık onayıyla açılır.
 - **Uydu anahtarı:** kökte `.env` (git dışı) içinde `VITE_MAPTILER_ANAHTARI=`; Scryne'ın MapTiler hesabı. Yoksa uydu
-  düğmesi görünmez, uydu e2e testi atlanır (CI'da böyle). K-16.
+  düğmesi görünmez. e2e kendi derlemesini (`dist-e2e`) sahte anahtarla kurar, gerçek anahtarı okumaz. K-16.
 - **Komutlar:** `npm run ci` (lint + typecheck + design:lint + test + build), `npm run test:e2e`, `npm run tokens`
   (DESIGN.md → `src/styles/tokens.css`; token elle yazılmaz); pipeline: `cd pipeline && uv run pytest`.
 - **Tuzaklar (bu projede yaşandı):**
