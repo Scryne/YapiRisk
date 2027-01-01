@@ -133,6 +133,13 @@ export const ISABET_RAPORU: Record<Yontem, string> = {
 export const TEKIL_BINA_KAYDI =
   'RYTEİE Ek-A.1.1: Bu yöntem binaların bölgesel dağılımını belirlemek içindir; tek bir binada risk değerlendirmesi amacıyla kullanılamaz.'
 
+/** K-17: şüpheli resmî değer engellenmez, ama öncelikle birlikte ve raporda da yazılır. */
+export const SUPHELI_TDTH_NOTU =
+  'Girilen AFAD değeri bu konumun ESHM20 tahmininden çok farklı ve sonuç bu değerle hesaplandı. Raporun S_S satırı yerine S_DS ya da PGA satırı, ya da başka bir konum girilmişse sonuç yanlıştır.'
+
+export const PAYLASILAN_NOTU =
+  'Cevaplar size gönderilen bağlantıdan geldi. Binaya kendiniz bakıp aşağıdaki cevapları kontrol edin; yanlış cevap yanlış sonuç verir.'
+
 export const PROFESYONEL_YOL =
   'Binanızın durumunu kesin olarak öğrenmek için 6306 sayılı Kanun kapsamında riskli yapı tespiti yaptırabilirsiniz. Tespiti Kentsel Dönüşüm Başkanlığının lisans verdiği kuruluşlar yapar; başvuru e-Devlet’ten yapılır, ücreti malikler öder.'
 

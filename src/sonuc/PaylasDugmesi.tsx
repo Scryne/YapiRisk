@@ -37,7 +37,7 @@ export function PaylasDugmesi({ adres }: { adres: string }) {
       </p>
       {durum === 'hata' && (
         <p role="alert" className="text-body-sm text-pretty text-error">
-          Bağlantı kopyalanamadı. Adres çubuğundaki bağlantıyı elle kopyalayabilirsiniz:{' '}
+          Bağlantı kopyalanamadı. Aşağıdaki bağlantıyı seçip elle kopyalayabilirsiniz:{' '}
           <span className="font-mono text-mono-sm break-all">{adres}</span>
         </p>
       )}

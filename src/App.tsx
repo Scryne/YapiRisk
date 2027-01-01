@@ -3,7 +3,8 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { MahalleArama } from '@/arama/MahalleArama'
 import { Button } from '@/components/ui/button'
 import { Form } from '@/form/Form'
-import { kayitOku, kayitSil, kayitYaz } from '@/form/kayit'
+import { CevapAidiyeti } from '@/form/CevapAidiyeti'
+import { KAYIT_ANAHTARI, kayitOku, kayitSil, kayitYapilabilir, kayitYaz } from '@/form/kayit'
 import { TemizleDugmesi } from '@/form/TemizleDugmesi'
 import { useCevrimici } from '@/lib/cevrimici'
 import { gezintiOnbelleginiSil } from '@/servis-calisani'
@@ -14,7 +15,14 @@ import { cn } from '@/lib/utils'
 import { Rapor } from '@/sonuc/Rapor'
 import { sonucHesapla } from '@/sonuc/sonuc'
 import { baglantiOku } from '@/harita/baglanti'
-import { BINA_YAKINLIGI, type HaritaHedefi, type Secim } from '@/harita/tipler'
+import {
+  BINA_YAKINLIGI,
+  konumAnahtari,
+  type BinaDurumu,
+  type HaritaHedefi,
+  type Secim,
+} from '@/harita/tipler'
+import { HataSiniri } from '@/HataSiniri'
 import { UYDU_ANAHTARI } from '@/harita/uydu'
 import { SecimKarti } from '@/panel/SecimKarti'
 import { adlarListesi, bolgeBul, tumBolgeleriYukle, type BolgePaketi } from '@/veri/bolge'
@@ -23,14 +31,10 @@ import { bilineer } from '@/yontem/tehlike'
 // MapLibre (~1 MB) ayrı parçada; panel ve arama harita yüklenmeden kullanılabilir.
 const Harita = lazy(() => import('@/harita/Harita').then((m) => ({ default: m.Harita })))
 
-type Yukleme =
-  { durum: 'yukleniyor' } | { durum: 'hata'; mesaj: string } | { durum: 'hazir'; paketler: BolgePaketi[] }
+type Yukleme = { durum: 'yukleniyor' } | { durum: 'hata' } | { durum: 'hazir'; paketler: BolgePaketi[] }
 
 const MAHALLE_YAKINLIGI = 15.5
 const KONUM_YAKINLIGI = 17
-
-/** TDTH değeri girildiği konuma aittir; seçim değişince kendiliğinden düşer. */
-const konumAnahtari = (s: Secim | null) => (s ? s.merkez.join(',') : '')
 
 export default function App() {
   const [yukleme, setYukleme] = useState<Yukleme>({ durum: 'yukleniyor' })
@@ -43,6 +47,13 @@ export default function App() {
   const [tdth, setTdth] = useState(() =>
     ilkKayit?.tdthSs ? { ss: ilkKayit.tdthSs, anahtar: konumAnahtari(ilkKayit.secim) } : null,
   )
+  // Cevapların verildiği bina; seçim değişince eski cevaplarla sonuç gösterilmez (CevapAidiyeti sorar).
+  const [cevapKonumu, setCevapKonumu] = useState(
+    () => ilkKayit?.cevapKonumu ?? konumAnahtari(ilkKayit?.secim ?? null),
+  )
+  const [paylasilan, setPaylasilan] = useState(ilkKayit?.paylasilan ?? false)
+  const baskaBina = secim !== null && !bosMu(taslak) && cevapKonumu !== konumAnahtari(secim)
+  // TDTH değeri girildiği konuma aittir; seçim değişince kendiliğinden düşer.
   const tdthSs = tdth && tdth.anahtar === konumAnahtari(secim) ? tdth.ss : null
   // Form kapanınca (Haritaya dön, Temizle) odak kaldırılan düğmede kalmasın: devam düğmesine ya da başlığa.
   const [odakIstegi, setOdakIstegi] = useState(0)
@@ -54,6 +65,12 @@ export default function App() {
   const [noktaModu, setNoktaModu] = useState(false)
   const [yakinlik, setYakinlik] = useState(0)
   const [bosTiklama, setBosTiklama] = useState(false)
+  const [binaDurumu, setBinaDurumu] = useState<BinaDurumu>('yukleniyor')
+  const [deneme, setDeneme] = useState(0)
+  const [tabanHatasi, setTabanHatasi] = useState(false)
+  const [haritaCoktu, setHaritaCoktu] = useState(false)
+  const [kayitYok] = useState(() => !kayitYapilabilir())
+  const [yuklemeSirasi, setYuklemeSirasi] = useState(0)
   const [uydu, setUydu] = useState(false)
   const [uyduHatasi, setUyduHatasi] = useState(false)
   const panelRef = useRef<HTMLElement>(null)
@@ -90,17 +107,41 @@ export default function App() {
       .then((paketler) => {
         if (!iptal) setYukleme({ durum: 'hazir', paketler })
       })
-      .catch((e: unknown) => !iptal && setYukleme({ durum: 'hata', mesaj: String(e) }))
+      .catch((e: unknown) => {
+        if (iptal) return
+        console.warn('Bölge verisi yüklenemedi', e)
+        setYukleme({ durum: 'hata' })
+      })
     return () => {
       iptal = true
     }
-  }, [])
+  }, [yuklemeSirasi])
 
   // Değerlendirme değiştikçe tarayıcıya yazılır; boşsa kayıt tutulmaz.
   useEffect(() => {
     if (secim === null && adim === 0 && bosMu(taslak)) kayitSil()
-    else kayitYaz({ secim, taslak, adim, tdthSs })
-  }, [secim, taslak, adim, tdthSs])
+    else kayitYaz({ secim, taslak, adim, tdthSs, cevapKonumu, ...(paylasilan && { paylasilan: true }) })
+  }, [secim, taslak, adim, tdthSs, cevapKonumu, paylasilan])
+
+  // Aynı değerlendirme başka sekmede değişti ya da silindi: bu sekme de onu gösterir. Yoksa son yazan öbürünün
+  // cevaplarını ezer, "Temizle"den sonra silinen kayıt buradan geri yazılırdı.
+  useEffect(() => {
+    const degisti = (e: StorageEvent) => {
+      if (e.key !== null && e.key !== KAYIT_ANAHTARI) return
+      const k = kayitOku()
+      const anahtar = konumAnahtari(k?.secim ?? null)
+      const konum = k?.cevapKonumu ?? anahtar
+      setSecim(k?.secim ?? null)
+      setTaslak(k?.taslak ?? bosTaslak())
+      setAdim(k?.adim ?? 0)
+      setTdth(k?.tdthSs ? { ss: k.tdthSs, anahtar } : null)
+      setCevapKonumu(konum)
+      setPaylasilan(k?.paylasilan ?? false)
+      if (!k?.secim || (konum !== anahtar && !bosMu(k.taslak))) setFormda(false)
+    }
+    window.addEventListener('storage', degisti)
+    return () => window.removeEventListener('storage', degisti)
+  }, [])
 
   useEffect(() => {
     if (odakIstegi) (devamRef.current ?? bulBaslikRef.current)?.focus()
@@ -118,17 +159,24 @@ export default function App() {
     setTaslak(bosTaslak())
     setAdim(0)
     setTdth(null)
+    setPaylasilan(false)
     haritaya()
   }
 
   const paketler = yukleme.durum === 'hazir' ? yukleme.paketler : null
   const cevrimici = useCevrimici()
   const hazir = paketler !== null
+  // Bağlantı geri gelince inemeyen bina parçaları kendiliğinden yeniden istenir.
+  useEffect(() => {
+    const geldi = () => setDeneme((n) => n + 1)
+    window.addEventListener('online', geldi)
+    return () => window.removeEventListener('online', geldi)
+  }, [])
   const mahalleler = useMemo(() => paketler?.flatMap((p) => p.mahalleler) ?? [], [paketler])
   const adlar = useMemo(() => paketler?.map((p) => p.kayit.ad) ?? [], [paketler])
 
   // Paylaşılan değerlendirme (#paylas): açılınca sonuç gösterilir; adres temizlenir ki yenileyince yeniden açılmasın.
-  const taslakRef = useRef(taslak)
+  const mevcutRef = useRef({ taslak, secim })
   const paylasimiAcRef = useRef<(p: Paylasim) => void>(() => {})
   const [bekleyenPaylasim, setBekleyenPaylasim] = useState<Paylasim | null>(null)
   const paylasimiAc = (p: Paylasim) => {
@@ -137,12 +185,14 @@ export default function App() {
     setAdim(adimlar(p.taslak).length)
     setTdth(p.tdthSs ? { ss: p.tdthSs, anahtar: konumAnahtari(p.secim) } : null)
     setHedef((h) => ({ merkez: p.secim.merkez, yakinlik: KONUM_YAKINLIGI, sira: (h?.sira ?? 0) + 1 }))
+    setCevapKonumu(konumAnahtari(p.secim))
+    setPaylasilan(true)
     setFormda(true)
     setBekleyenPaylasim(null)
   }
   // Adres dinleyicisi güncel taslağı ve işleyiciyi görsün (dinleyici yalnız veri hazır olunca bir kez kurulur).
   useEffect(() => {
-    taslakRef.current = taslak
+    mevcutRef.current = { taslak, secim }
     paylasimiAcRef.current = paylasimiAc
   })
 
@@ -153,8 +203,10 @@ export default function App() {
       const p = paylasimOku(window.location.hash)
       if (p) {
         history.replaceState(null, '', window.location.pathname + window.location.search)
-        if (bosMu(taslakRef.current) || JSON.stringify(taslakRef.current) === JSON.stringify(p.taslak))
-          paylasimiAcRef.current(p)
+        const { taslak: t, secim: s } = mevcutRef.current
+        const ayni =
+          JSON.stringify(t) === JSON.stringify(p.taslak) && konumAnahtari(s) === konumAnahtari(p.secim)
+        if (bosMu(t) || ayni) paylasimiAcRef.current(p)
         else setBekleyenPaylasim(p)
         return
       }
@@ -163,6 +215,7 @@ export default function App() {
       if (b.tip === 'konum') {
         setSecim({ tip: 'nokta', merkez: b.merkez })
         setBosTiklama(false)
+        setFormda(false)
       }
       const yakinlik = b.tip === 'konum' ? KONUM_YAKINLIGI : b.yakinlik
       setHedef((h) => ({ merkez: b.merkez, yakinlik, sira: (h?.sira ?? 0) + 1 }))
@@ -184,18 +237,22 @@ export default function App() {
 
   const sonuc = useMemo(
     () =>
-      sonucHesapla(
-        taslak,
-        ss,
-        tdthSs,
-        secimBolgesi?.kayit ?? null,
-        paketler?.map((p) => p.kayit),
-      ),
-    [taslak, ss, tdthSs, secimBolgesi, paketler],
+      baskaBina
+        ? null
+        : sonucHesapla(
+            taslak,
+            ss,
+            tdthSs,
+            secimBolgesi?.kayit ?? null,
+            paketler?.map((p) => p.kayit),
+          ),
+    [baskaBina, taslak, ss, tdthSs, secimBolgesi, paketler],
   )
 
   const sec = (s: Secim) => {
     setSecim(s)
+    // Form açıkken haritada başka bina seçildiyse cevaplar ona yazılmasın; panel önce sorar.
+    if (!bosMu(taslak) && konumAnahtari(s) !== cevapKonumu) setFormda(false)
     setNoktaModu(false)
     setBosTiklama(false)
   }
@@ -208,26 +265,31 @@ export default function App() {
         data-yakinlik={yakinlik.toFixed(1)}
       >
         {paketler && (
-          <Suspense>
-            <Harita
-              paketler={paketler}
-              secim={secim}
-              hedef={hedef}
-              noktaModu={noktaModu}
-              uydu={uydu}
-              onUyduHatasi={() => {
-                setUydu(false)
-                setUyduHatasi(true)
-              }}
-              bosluk={bosluk}
-              onSecim={sec}
-              onBosTiklama={() => setBosTiklama(true)}
-              onYakinlik={setYakinlik}
-            />
-          </Suspense>
+          <HataSiniri yedek={null} onHata={() => setHaritaCoktu(true)}>
+            <Suspense>
+              <Harita
+                paketler={paketler}
+                secim={secim}
+                hedef={hedef}
+                noktaModu={noktaModu}
+                uydu={uydu}
+                onUyduHatasi={() => {
+                  setUydu(false)
+                  setUyduHatasi(true)
+                }}
+                bosluk={bosluk}
+                onSecim={sec}
+                onBosTiklama={() => setBosTiklama(true)}
+                onYakinlik={setYakinlik}
+                onBinaDurumu={setBinaDurumu}
+                onTabanHatasi={() => setTabanHatasi(true)}
+                deneme={deneme}
+              />
+            </Suspense>
+          </HataSiniri>
         )}
 
-        {paketler && UYDU_ANAHTARI && (
+        {paketler && UYDU_ANAHTARI && !haritaCoktu && (
           <button
             type="button"
             aria-pressed={uydu}
@@ -279,9 +341,22 @@ export default function App() {
             </p>
           )}
           {yukleme.durum === 'hata' && (
-            <p className="mt-4 text-body-sm text-pretty text-error" role="alert">
-              Bölge verisi yüklenemedi. Bağlantınızı kontrol edip sayfayı yenileyin. ({yukleme.mesaj})
-            </p>
+            <div className="mt-4 flex flex-col gap-3">
+              <p className="text-body-sm text-pretty text-error" role="alert">
+                Bölge verisi yüklenemedi; bu veri olmadan değerlendirme yapılamaz. Bağlantınızı kontrol edip
+                yeniden deneyin. Önceki cevaplarınız bu tarayıcıda duruyor.
+              </p>
+              <Button
+                variant="outline"
+                className="h-11"
+                onClick={() => {
+                  setYukleme({ durum: 'yukleniyor' })
+                  setYuklemeSirasi((n) => n + 1)
+                }}
+              >
+                Yeniden dene
+              </Button>
+            </div>
           )}
 
           {!cevrimici && (
@@ -292,6 +367,13 @@ export default function App() {
             </p>
           )}
 
+          {kayitYok && (
+            <p className="mt-4 text-body-sm text-pretty text-uncertainty" role="status">
+              Tarayıcınız kayda izin vermiyor ya da depolama alanı dolu. Değerlendirme çalışır, ama sayfayı
+              kapatınca cevaplarınız silinir.
+            </p>
+          )}
+
           {paketler && formda && (
             <div className="mt-2 flex flex-1 flex-col">
               <Form
@@ -299,7 +381,11 @@ export default function App() {
                 adim={adim}
                 sonuc={sonuc}
                 merkez={secim?.merkez ?? null}
-                onTaslak={setTaslak}
+                onTaslak={(t) => {
+                  setTaslak(t)
+                  setCevapKonumu(konumAnahtari(secim))
+                }}
+                paylasilan={paylasilan}
                 onAdim={setAdim}
                 onHaritaya={haritaya}
                 onTemizle={temizle}
@@ -334,14 +420,43 @@ export default function App() {
 
               <p className="flex gap-2 text-body-sm text-pretty text-muted-foreground" aria-live="polite">
                 <MousePointerClick className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                {noktaModu
-                  ? 'Haritada binanızın bulunduğu yere dokunun.'
-                  : yakinlik < BINA_YAKINLIGI
-                    ? 'Mahallenizi seçin ya da binaları görene kadar yakınlaştırın.'
-                    : bosTiklama
-                      ? 'Dokunduğunuz yerde çizili bina yok. Binanız haritada yoksa konumunu nokta olarak seçin.'
-                      : 'Binanızın çizimine dokunun.'}
+                {haritaCoktu
+                  ? 'Harita bu tarayıcıda açılamadı; bina seçmek için harita gerekir.'
+                  : noktaModu
+                    ? 'Haritada binanızın bulunduğu yere dokunun.'
+                    : yakinlik < BINA_YAKINLIGI
+                      ? 'Mahallenizi seçin ya da binaları görene kadar yakınlaştırın.'
+                      : binaDurumu === 'yukleniyor'
+                        ? 'Bina çizimleri yükleniyor.'
+                        : binaDurumu === 'hata'
+                          ? 'Buradaki bina çizimlerinin bir kısmı yüklenemedi; eksik binalar haritada görünmez.'
+                          : bosTiklama
+                            ? 'Dokunduğunuz yerde çizili bina yok. Binanız haritada yoksa konumunu nokta olarak seçin.'
+                            : 'Binanızın çizimine dokunun.'}
               </p>
+
+              {haritaCoktu && (
+                <div className="flex flex-col gap-2">
+                  <p className="text-body-sm text-pretty text-error" role="alert">
+                    Bağlantınızı kontrol edip sayfayı yenileyin. Sorun sürerse tarayıcınızda donanım
+                    hızlandırmayı (WebGL) açın ya da başka bir tarayıcı deneyin.
+                  </p>
+                  <Button variant="outline" className="h-11" onClick={() => window.location.reload()}>
+                    Sayfayı yenile
+                  </Button>
+                </div>
+              )}
+              {binaDurumu === 'hata' && yakinlik >= BINA_YAKINLIGI && !haritaCoktu && (
+                <Button variant="outline" className="h-11" onClick={() => setDeneme((n) => n + 1)}>
+                  Binaları yeniden yükle
+                </Button>
+              )}
+              {tabanHatasi && (
+                <p className="text-body-sm text-pretty text-uncertainty" role="status">
+                  Taban harita alınamadı; yollar ve yer adları görünmüyor. İl sınırı, bina çizimleri ve sonuç
+                  çalışıyor. Sayfayı yenileyince yeniden denenir.
+                </p>
+              )}
 
               <Button
                 variant={noktaModu ? 'default' : 'outline'}
@@ -374,7 +489,23 @@ export default function App() {
                 />
               )}
 
-              {secim && ss !== null && (
+              {secim && ss !== null && baskaBina && (
+                <CevapAidiyeti
+                  onGecerli={() => {
+                    setCevapKonumu(konumAnahtari(secim))
+                    setFormda(true)
+                  }}
+                  onBastan={() => {
+                    setTaslak(bosTaslak())
+                    setAdim(0)
+                    setTdth(null)
+                    setPaylasilan(false)
+                    setCevapKonumu(konumAnahtari(secim))
+                    setFormda(true)
+                  }}
+                />
+              )}
+              {secim && ss !== null && !baskaBina && (
                 <>
                   <h2 className="mt-1 text-label text-balance">2. Binanızı tanımlayın</h2>
                   <Button ref={devamRef} className="h-11" onClick={() => setFormda(true)}>
@@ -422,7 +553,13 @@ export default function App() {
         onVazgec={() => setBekleyenPaylasim(null)}
       />
       {sonuc && secim && secimBolgesi && (
-        <Rapor sonuc={sonuc} secim={secim} taslak={taslak} bolgeAdi={secimBolgesi.kayit.ad} />
+        <Rapor
+          sonuc={sonuc}
+          secim={secim}
+          taslak={taslak}
+          bolgeAdi={secimBolgesi.kayit.ad}
+          paylasilan={paylasilan}
+        />
       )}
     </>
   )

@@ -5,7 +5,7 @@ import { bilineer, ilBandi, type Izgara } from '@/yontem/tehlike'
 import { KUSURLAR } from '@/yontem/ryteie'
 import yigmaTablo from '@/yontem/ryteie-2019-yigma.json'
 import { YIGMA_ALANLARI } from '@/yontem/yigma'
-import { KAYIT_ANAHTARI, kayitOku, kayitSil, kayitYaz, taslakDogrula } from './kayit'
+import { KAYIT_ANAHTARI, kayitOku, kayitSil, kayitYapilabilir, kayitYaz, taslakDogrula } from './kayit'
 import {
   adimlar,
   BETONARME_ADIMLARI,
@@ -277,6 +277,34 @@ describe('kayıt (localStorage)', () => {
     expect(kayitOku()).toEqual(kayit)
     kayitSil()
     expect(kayitOku()).toBeNull()
+  })
+
+  it('cevapların binası ve paylaşım işareti saklanır; yabancı değer atılır', () => {
+    const k = {
+      secim: null,
+      taslak: dolu(),
+      adim: 1,
+      tdthSs: null,
+      cevapKonumu: '27,38',
+      paylasilan: true as const,
+    }
+    kayitYaz(k)
+    expect(kayitOku()).toEqual(k)
+    depo.set(KAYIT_ANAHTARI, JSON.stringify({ ...k, cevapKonumu: 5, paylasilan: 'evet' }))
+    expect(kayitOku()).toEqual({ secim: null, taslak: dolu(), adim: 1, tdthSs: null })
+  })
+
+  it('depolama doluysa kayıt yapılamadığı bilinir', () => {
+    expect(kayitYapilabilir()).toBe(true)
+    expect(depo.size).toBe(0)
+    vi.stubGlobal('window', {
+      localStorage: {
+        setItem: () => {
+          throw new DOMException('dolu', 'QuotaExceededError')
+        },
+      },
+    })
+    expect(kayitYapilabilir()).toBe(false)
   })
 
   it('yığma taslağını olduğu gibi okur', () => {

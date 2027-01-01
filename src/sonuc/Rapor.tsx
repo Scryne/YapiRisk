@@ -1,6 +1,7 @@
 // Yazdırma görünümü: yalnız baskıda görünür (print:block). Açık tema, beyaz kâğıt, siyah metin; cam, harita ve
 // renkli zemin yok (DESIGN.md "Rapor"). Tarayıcıda üretilir, hiçbir yere gönderilmez (K-1).
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { cevapEtiketi, KAT_SEVIYESI, SORULAR } from '@/form/sorular'
 import { adimlar, type Taslak } from '@/form/taslak'
 import type { Secim } from '@/harita/tipler'
@@ -14,17 +15,19 @@ import {
   ilMudurluguNotu,
   ISABET_RAPORU,
   ondalik,
+  PAYLASILAN_NOTU,
   PARAMETRE_ADI,
   parametreKaynagi,
   PROFESYONEL_YOL,
   tamsayi,
   SISTEM_KABULU,
+  SUPHELI_TDTH_NOTU,
   TEKIL_BINA_KAYDI,
   tehlikeFarkiNotu,
   YONTEM_ADI,
   ZEMIN_ADI,
 } from './metinler'
-import { katkiSatirlari, type Sonuc } from './sonuc'
+import { katkiSatirlari, supheliMi, type Sonuc } from './sonuc'
 
 const g3 = ondalik(3)
 const iki = ondalik(2)
@@ -36,6 +39,8 @@ interface Props {
   secim: Secim
   taslak: Taslak
   bolgeAdi: string
+  /** Cevaplar başkasının bağlantısından geldi. */
+  paylasilan: boolean
 }
 
 const Baslik = ({ children }: { children: string }) => (
@@ -44,12 +49,17 @@ const Baslik = ({ children }: { children: string }) => (
   </h2>
 )
 
-export function Rapor({ sonuc, secim, taslak, bolgeAdi }: Props) {
+export function Rapor({ sonuc, secim, taslak, bolgeAdi, paylasilan }: Props) {
   const { d, tam } = sonuc
   const [boylam, enlem] = secim.merkez
   const ikiUc = d.kotu.pp !== d.iyi.pp
-  // Raporun tarihi: sayfanın açıldığı an (her çizimde değişmesin).
-  const [bugun] = useState(() => new Date())
+  // Raporun tarihi yazdırıldığı gündür; sayfa günlerce açık kalabilir.
+  const [bugun, setBugun] = useState(() => new Date())
+  useEffect(() => {
+    const yenile = () => flushSync(() => setBugun(new Date()))
+    window.addEventListener('beforeprint', yenile)
+    return () => window.removeEventListener('beforeprint', yenile)
+  }, [])
   const satirlar = adimlar(taslak).flatMap((ad) => {
     const soru = SORULAR[ad]
     const satir = { soru, deger: soru.oku(taslak) }
@@ -87,6 +97,10 @@ export function Rapor({ sonuc, secim, taslak, bolgeAdi }: Props) {
             {d.bant.yayilim.length > 1 &&
               ` · aralık ${d.bant.yayilim.length} önceliğe yayılıyor, öncelik elverişsiz uçtan seçildi`}
           </p>
+          {sonuc.tdthSs !== null && supheliMi(sonuc.tdthSs, sonuc.ssEshm20) && (
+            <p className="mt-1 font-semibold">{SUPHELI_TDTH_NOTU}</p>
+          )}
+          {paylasilan && <p className="mt-1">{PAYLASILAN_NOTU}</p>}
         </div>
       </div>
 

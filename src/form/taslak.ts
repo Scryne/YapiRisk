@@ -8,7 +8,8 @@ import type { ZeminCevabi } from '@/yontem/tehlike'
 import { YIGMA_ALANLARI, type YigmaAlani, type YigmaAlanlari, type YigmaCevaplari } from '@/yontem/yigma'
 
 export type Malzeme = 'betonarme' | 'yigma' | 'celik' | 'prefabrik'
-/** Şekil A.1 "Yapı nizamı": bitişik = iki yanı komşu (orta), köşede bitişik = tek yanı (kenar). */
+/** Şekil A.1 "Yapı nizamı": bitişik = karşılıklı iki yanı komşu (orta); köşede bitişik = tek yanı ya da iki dik
+ * kenarı komşu (kenar). */
 export type NizamSecimi = 'ayrik' | 'bitisik' | 'kosede'
 /** Deprem yönetmeliklerinin yürürlük dönemleri: 1975, 1998, 2007, 2019 (TBDY). Puana girmez (K-10). */
 export type Donem = 'once-1975' | '1975-1997' | '1998-2006' | '2007-2018' | '2019-sonra'

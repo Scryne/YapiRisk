@@ -4,18 +4,24 @@ import * as maplibregl from 'maplibre-gl'
 // MapLibre worker'ını kendi dosyasının yanında arar; Vite onu paketlemez. Worker ayrı modül olarak
 // paketlenir ve adresi verilir (Final-Doküman'daki "MapLibre worker tuzağı").
 import isciAdresi from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
-import type { GeoJSONSource, MapMouseEvent } from 'maplibre-gl'
+import type { GeoJSONSource, MapMouseEvent, StyleSpecification } from 'maplibre-gl'
 import { useEffect, useEffectEvent, useRef } from 'react'
 import type { BolgePaketi } from '@/veri/bolge'
-import { gorunenParcalar, ParcaOnbellegi, type BinaCokgeni } from '@/veri/parca'
-import { BINA_YAKINLIGI, type HaritaHedefi, type Secim } from './tipler'
+import { EN_COK_PARCA, gorunenParcalar, ParcaOnbellegi, type BinaCokgeni } from '@/veri/parca'
+import { BINA_YAKINLIGI, type BinaDurumu, type HaritaHedefi, type Secim } from './tipler'
 import { UYDU_ANAHTARI, uyduKaynagi } from './uydu'
 import { cokgenMerkezi } from './geometri'
 
 // Taban harita: OpenFreeMap (anahtarsız). Uygulamanın dışarıya yaptığı tek istek budur (K-1).
 const STIL = 'https://tiles.openfreemap.org/styles/dark'
 maplibregl.setWorkerUrl(isciAdresi)
-const EN_COK_PARCA = 48
+/** Taban harita stili bu sürede gelmezse binalar ve il sınırı sade zeminde çizilir. */
+const STIL_BEKLEME = 12_000
+const yedekStil = (): StyleSpecification => ({
+  version: 8,
+  sources: {},
+  layers: [{ id: 'zemin', type: 'background', paint: { 'background-color': renk('--color-background') } }],
+})
 
 interface Props {
   /** Kayıttaki bütün bölgeler; binalar ve sınırlar birlikte çizilir. */
@@ -32,6 +38,11 @@ interface Props {
   onSecim: (secim: Secim) => void
   onBosTiklama: () => void
   onYakinlik: (yakinlik: number) => void
+  onBinaDurumu: (durum: BinaDurumu) => void
+  /** Taban harita gelmedi; binalar sade zeminde çiziliyor. */
+  onTabanHatasi: () => void
+  /** Artınca görünen bina parçaları yeniden istenir. */
+  deneme: number
 }
 
 const dolgu = (b: { sol: number; alt: number }) => ({ top: 0, right: 0, left: b.sol, bottom: b.alt })
@@ -49,16 +60,22 @@ export function Harita({
   onBosTiklama,
   onYakinlik,
   onUyduHatasi,
+  onBinaDurumu,
+  onTabanHatasi,
+  deneme,
 }: Props) {
   const kapRef = useRef<HTMLDivElement>(null)
   const haritaRef = useRef<maplibregl.Map | null>(null)
   const boslukRef = useRef(bosluk)
   const uyduOrtenler = useRef<string[]>([])
+  const guncelleRef = useRef<() => void>(() => {})
   useEffect(() => {
     boslukRef.current = bosluk
   })
   // Harita olayları her zaman güncel prop'ları görür, harita yeniden kurulmaz.
   const yakinlikBildir = useEffectEvent((z: number) => onYakinlik(z))
+  const binaDurumuBildir = useEffectEvent((d: BinaDurumu) => onBinaDurumu(d))
+  const tabanHatasi = useEffectEvent(() => onTabanHatasi())
   const tiklandi = useEffectEvent(
     (merkez: [number, number], bina: Omit<Extract<Secim, { tip: 'bina' }>, 'tip'> | null) => {
       if (noktaModu) onSecim({ tip: 'nokta', merkez })
@@ -114,6 +131,14 @@ export function Harita({
     const onbellekler = new Map(paketler.map((p) => [p.kayit.kimlik, new ParcaOnbellegi(p.kayit.kimlik)]))
     const cokgenler = new Map<string, BinaCokgeni>()
     let istek = 0
+    let sonDurum: BinaDurumu = 'yukleniyor'
+    const bildir = (d: BinaDurumu) => {
+      // Hatadan sonraki denemede "yükleniyor"a dönülmez: düğme kaybolur, panel küçülür, harita kayar ve parçalar
+      // yeniden istenirdi (telefonda döngü).
+      if (d === 'yukleniyor' && sonDurum === 'hata') return
+      sonDurum = d
+      binaDurumuBildir(d)
+    }
 
     async function binalariGuncelle() {
       const sira = ++istek
@@ -122,6 +147,7 @@ export function Harita({
       if (!kaynak) return
       if (harita.getZoom() < BINA_YAKINLIGI) {
         kaynak.setData({ type: 'FeatureCollection', features: [] })
+        bildir('hazir')
         return
       }
       const b = harita.getBounds()
@@ -132,6 +158,8 @@ export function Harita({
           gorunenParcalar(p.binaDizini, gorunen).map(([x, y]) => ({ bolge: p.kayit.kimlik, x, y })),
         )
         .slice(0, EN_COK_PARCA)
+      bildir('yukleniyor')
+      let eksik = false
       const yuklenen = await Promise.all(
         parcalar.map(async ({ bolge, x, y }) => ({
           bolge,
@@ -140,7 +168,10 @@ export function Harita({
           binalar: await onbellekler
             .get(bolge)!
             .al(x, y)
-            .catch(() => []),
+            .catch(() => {
+              eksik = true
+              return []
+            }),
         })),
       )
       if (sira !== istek) return
@@ -158,9 +189,25 @@ export function Harita({
         })
       }
       kaynak.setData({ type: 'FeatureCollection', features })
+      bildir(eksik ? 'hata' : 'hazir')
     }
+    guncelleRef.current = () => void binalariGuncelle()
 
-    harita.on('load', () => {
+    // 'load' ilk karoların da inmesini bekler; yavaş taban harita binaları geciktirmesin diye stil yeter.
+    let stilVar = false
+    const yedegeGec = () => {
+      if (stilVar) return
+      stilVar = true
+      tabanHatasi()
+      harita.setStyle(yedekStil())
+    }
+    const stilSayaci = window.setTimeout(yedegeGec, STIL_BEKLEME)
+    harita.on('error', (e: maplibregl.ErrorEvent & { sourceId?: string }) => {
+      if (!stilVar && !e.sourceId) yedegeGec()
+    })
+    harita.on('style.load', () => {
+      stilVar = true
+      window.clearTimeout(stilSayaci)
       const [cizgi, vurgu, soluk] = [
         renk('--color-text-muted'),
         renk('--color-primary'),
@@ -259,6 +306,7 @@ export function Harita({
 
     return () => {
       istek++
+      window.clearTimeout(stilSayaci)
       harita.remove()
       haritaRef.current = null
     }
@@ -289,7 +337,7 @@ export function Harita({
       harita.setPaintProperty('bina-cizgi', 'line-width', uydu ? 1.2 : 0.8)
       return true
     }
-    if (!uygula()) harita.once('load', uygula)
+    if (!uygula()) harita.once('style.load', uygula)
     const hata = (e: maplibregl.ErrorEvent & { sourceId?: string }) => {
       if (uydu && e.sourceId === 'uydu') uyduHatasi()
     }
@@ -329,8 +377,12 @@ export function Harita({
       })
       return true
     }
-    if (!guncelle()) harita.once('load', guncelle)
+    if (!guncelle()) harita.once('style.load', guncelle)
   }, [secim])
+
+  useEffect(() => {
+    if (deneme > 0) guncelleRef.current()
+  }, [deneme])
 
   // Hedefe uçuş (mahalle seçimi, bağlantıdaki konum).
   useEffect(() => {

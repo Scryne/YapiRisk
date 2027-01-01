@@ -453,7 +453,22 @@ function Nizam({ sol, sag }: { sol: boolean; sag: boolean }) {
 }
 export const NizamAyrik = () => <Nizam sol={false} sag={false} />
 export const NizamBitisik = () => <Nizam sol sag />
-export const NizamKosede = () => <Nizam sol sag={false} />
+/** Şekil A.1 ve A.2'deki iki "köşede bitişik" örneği: sıranın ucu; komşuları iki dik kenarında olan köşe bina. */
+export const NizamKosede = () => (
+  <Svg viewBox="0 0 200 80">
+    {(t) => (
+      <>
+        <rect x={15} y={40} width={30} height={30} fill={t} {...cizgi()} />
+        <rect x={45} y={40} width={30} height={30} {...cizgi(KALIN)} />
+        <path d="M45 40 L75 70 M75 40 L45 70" {...cizgi()} />
+        <rect x={125} y={40} width={30} height={30} fill={t} {...cizgi()} />
+        <rect x={155} y={10} width={30} height={30} fill={t} {...cizgi()} />
+        <rect x={155} y={40} width={30} height={30} {...cizgi(KALIN)} />
+        <path d="M155 40 L185 70 M185 40 L155 70" {...cizgi()} />
+      </>
+    )}
+  </Svg>
+)
 
 /** Bitişik iki binanın döşemeleri: aynı hizada ya da kaçık (komşunun döşemesi kolona vuruyor). */
 function DosemeSeviyesi({ farkli }: { farkli: boolean }) {

@@ -23,8 +23,8 @@ export function PaylasimOnayi({ acik, onAc, onVazgec }: Props) {
         <AlertDialogHeader>
           <AlertDialogTitle>Paylaşılan değerlendirme açılsın mı?</AlertDialogTitle>
           <AlertDialogDescription>
-            Bu tarayıcıda kendi değerlendirmeniz var. Paylaşılan değerlendirme onun yerine geçer; kendi
-            cevaplarınız silinir.
+            Bu tarayıcıda başka bir değerlendirme var. Paylaşılan değerlendirme onun yerine geçer; seçtiğiniz
+            bina ve cevaplarınız silinir.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

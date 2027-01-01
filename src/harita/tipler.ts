@@ -9,6 +9,12 @@ export type Secim =
   | { tip: 'bina'; anahtar: string; merkez: [number, number]; cokgen: BinaCokgeni }
   | { tip: 'nokta'; merkez: [number, number] }
 
+/** Seçimin kimliği: konum, 6 ondalık (~0,1 m); paylaşılan bağlantıdaki yuvarlamayla aynı. */
+export const konumAnahtari = (s: Secim | null) => (s ? s.merkez.map((x) => x.toFixed(6)).join(',') : '')
+
+/** Görünen bina parçalarının hali; panel "çizili bina yok" ile "yüklenemedi"yi ayırır. */
+export type BinaDurumu = 'yukleniyor' | 'hazir' | 'hata'
+
 export interface HaritaHedefi {
   merkez: [number, number]
   yakinlik: number

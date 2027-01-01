@@ -4,6 +4,7 @@ import type { Ref } from 'react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { SonucKarti } from '@/sonuc/SonucKarti'
+import { PAYLASILAN_NOTU } from '@/sonuc/metinler'
 import type { Sonuc } from '@/sonuc/sonuc'
 import { cevapEtiketi, KAT_SEVIYESI, SORULAR } from './sorular'
 import { adimlar, ilkEksik, istegeBagli, type Taslak } from './taslak'
@@ -18,6 +19,7 @@ interface Props {
   onTdth: (ss: number | null) => void
   onYazdir: () => void
   paylasimAdresi: string | null
+  paylasilan: boolean
 }
 
 export function Ozet({
@@ -30,6 +32,7 @@ export function Ozet({
   onTdth,
   onYazdir,
   paylasimAdresi,
+  paylasilan,
 }: Props) {
   const eksik = ilkEksik(taslak)
 
@@ -52,6 +55,11 @@ export function Ozet({
         >
           Sonuç
         </h2>
+        {paylasilan && (
+          <p className="text-body-sm text-pretty text-uncertainty" data-testid="paylasilan-notu">
+            {PAYLASILAN_NOTU}
+          </p>
+        )}
         {sonuc && merkez ? (
           <SonucKarti
             sonuc={sonuc}

@@ -18,13 +18,14 @@ import {
   PARAMETRE_ADI,
   PROFESYONEL_YOL,
   SISTEM_KABULU,
+  SUPHELI_TDTH_NOTU,
   TABLO_KAYNAGI,
   tamsayi,
   TEKIL_BINA_KAYDI,
   tehlikeFarkiNotu,
   ZEMIN_ADI,
 } from './metinler'
-import { katkiSatirlari, type Sonuc } from './sonuc'
+import { katkiSatirlari, supheliMi, type Sonuc } from './sonuc'
 import { PaylasDugmesi } from './PaylasDugmesi'
 import { TdthGirisi } from './TdthGirisi'
 
@@ -71,6 +72,11 @@ export function SonucKarti({ sonuc, merkez, onTdth, onYazdir, paylasimAdresi }: 
           <BantRozeti bant={bant} />
         </p>
         <p className="text-body-sm text-pretty">{BANT_ANLAMI[bant]}</p>
+        {sonuc.tdthSs !== null && supheliMi(sonuc.tdthSs, sonuc.ssEshm20) && (
+          <p className="text-body-sm text-pretty text-error" data-testid="supheli-tdth">
+            {SUPHELI_TDTH_NOTU}
+          </p>
+        )}
         <dl className="grid grid-cols-[1fr_auto] items-baseline gap-x-3 gap-y-1 border-t border-border pt-2">
           <dt className="text-body-sm text-muted-foreground">Performans puanı (PP)</dt>
           <dd className="text-right font-mono text-mono-md tabular-nums" data-testid="pp-araligi">
@@ -271,7 +277,7 @@ export function SonucKarti({ sonuc, merkez, onTdth, onYazdir, paylasimAdresi }: 
           <Printer data-icon="inline-start" />
           Raporu yazdır ya da PDF kaydet
         </Button>
-        {paylasimAdresi && <PaylasDugmesi adres={paylasimAdresi} />}
+        {paylasimAdresi && <PaylasDugmesi key={paylasimAdresi} adres={paylasimAdresi} />}
       </section>
     </div>
   )

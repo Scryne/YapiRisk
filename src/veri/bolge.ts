@@ -1,7 +1,7 @@
 // Bölge paketi (public/data/<bölge>/): pipeline çıktılarının tipleri ve yükleyicisi.
 // Kod hiçbir yerde il adı bilmez (K-3); bölge bolgeler.json kaydından seçilir.
 import { geometriIcinde } from '@/harita/geometri'
-import type { Izgara } from '@/yontem/tehlike'
+import { izgaraDogrula, type Izgara } from '@/yontem/tehlike'
 
 export interface BolgeKaydi {
   kimlik: string
@@ -59,8 +59,11 @@ export interface BolgePaketi {
 /** Statik dosya yolu; GitHub Pages alt yolunda da çalışsın diye Vite BASE_URL'ine göre. */
 export const veriYolu = (yol: string) => `${import.meta.env.BASE_URL}data/${yol}`
 
+/** Yanıt gelmeyen bağlantıda ekran sonsuza dek "yükleniyor"da kalmasın. */
+export const VERI_ZAMAN_ASIMI = 30_000
+
 async function jsonAl<T>(yol: string): Promise<T> {
-  const yanit = await fetch(veriYolu(yol))
+  const yanit = await fetch(veriYolu(yol), { signal: AbortSignal.timeout(VERI_ZAMAN_ASIMI) })
   if (!yanit.ok) throw new Error(`${yol} yüklenemedi (${yanit.status})`)
   return (await yanit.json()) as T
 }
@@ -77,6 +80,9 @@ export async function bolgePaketiYukle(kayit: BolgeKaydi): Promise<BolgePaketi> 
     jsonAl<SinirPaketi>(`${k}/sinir.json`),
     jsonAl<BinaDizini>(`${k}/bina/dizin.json`),
   ])
+  izgaraDogrula(tehlike.izgaralar?.SS, kayit.sinirKutusu)
+  if (!Array.isArray(mahalle.kayitlar) || !Array.isArray(binaDizini.parcalar) || !sinir.geometry?.coordinates)
+    throw new Error(`${k} paketi eksik`)
   return { kayit, tehlike, mahalleler: mahalle.kayitlar, sinir, binaDizini }
 }
 

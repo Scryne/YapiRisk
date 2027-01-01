@@ -1,5 +1,5 @@
 // Ayak izi parçaları: z14 karo hesabı (pipeline/ayak_izi.py ile aynı), gzip açma ve önbellek.
-import { veriYolu, type BinaDizini } from './bolge'
+import { VERI_ZAMAN_ASIMI, veriYolu, type BinaDizini } from './bolge'
 
 /** Bir bina: halkalar, her halka [boylam, enlem] listesi (ilk halka dış sınır). */
 export type BinaCokgeni = [number, number][][]
@@ -11,6 +11,12 @@ export function karo(boylam: number, enlem: number, z: number): [number, number]
   const y = Math.floor(((1 - Math.asinh(Math.tan(e)) / Math.PI) / 2) * n)
   return [Math.min(Math.max(x, 0), n - 1), Math.min(Math.max(y, 0), n - 1)]
 }
+
+/**
+ * Aynı anda çizilen en çok parça. Binaların göründüğü en uzak ölçekte (z14, 512 px karo) 4K ekran 10 × 6 parça
+ * kaplar; il sınırında iki ilin parçaları üst üste gelir. Sınır aşılırsa binalar sessizce eksik kalırdı.
+ */
+export const EN_COK_PARCA = 128
 
 /** Görünür kutuyu kaplayan karolardan dizinde olanlar. */
 export function gorunenParcalar(
@@ -30,7 +36,7 @@ export class ParcaOnbellegi {
   private readonly bolge: string
   private readonly sinir: number
 
-  constructor(bolge: string, sinir = 96) {
+  constructor(bolge: string, sinir = EN_COK_PARCA) {
     this.bolge = bolge
     this.sinir = sinir
   }
@@ -51,7 +57,9 @@ export class ParcaOnbellegi {
   }
 
   private async indir(anahtar: string): Promise<BinaCokgeni[]> {
-    const yanit = await fetch(veriYolu(`${this.bolge}/bina/${anahtar}.json.gz`))
+    const yanit = await fetch(veriYolu(`${this.bolge}/bina/${anahtar}.json.gz`), {
+      signal: AbortSignal.timeout(VERI_ZAMAN_ASIMI),
+    })
     if (!yanit.ok || !yanit.body) throw new Error(`Bina parçası ${anahtar} yüklenemedi (${yanit.status})`)
     // Sunucu gzip'i Content-Encoding ile açıp göndermiş olabilir; ilk iki bayta bakılır.
     const bayt = new Uint8Array(await yanit.arrayBuffer())

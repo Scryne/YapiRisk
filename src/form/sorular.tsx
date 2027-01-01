@@ -453,12 +453,12 @@ export const SORULAR: Record<Adim, Soru> = {
     kisa: 'Duvar miktarı',
     soru: 'Zemin katın dış duvarlarında kapı ve pencereler ne kadar yer kaplıyor?',
     ipucu:
-      'Binanın ön ve yan cephesine zemin katta bakın. Kapı ve pencere genişliklerinin toplamını cephenin uzunluğuyla karşılaştırın. Boşluk azaldıkça depremi taşıyan duvar artar.',
+      'Zemin katta binanın birbirine dik iki cephesine (ön ve yan) birlikte bakın. İki cephedeki bütün kapı ve pencerelerin genişliğini toplayın, iki cephenin toplam uzunluğuyla karşılaştırın. Boşluk azaldıkça depremi taşıyan duvar artar.',
     secenekler: [
       {
         deger: 'cok',
         etiket: 'Üçte birinden az',
-        aciklama: 'Duvar çok: boşluklar cephe uzunluğunun üçte birinden azını kaplıyor.',
+        aciklama: 'Duvar çok: boşluklar iki cephenin toplam uzunluğunun üçte birinden azını kaplıyor.',
         cizim: C.DuvarCok,
       },
       {
@@ -470,7 +470,7 @@ export const SORULAR: Record<Adim, Soru> = {
       {
         deger: 'az',
         etiket: 'Üçte ikisinden fazla',
-        aciklama: 'Duvar az: cephenin çoğu kapı, pencere ya da vitrin.',
+        aciklama: 'Duvar az: iki cephenin çoğu kapı, pencere ya da vitrin.',
         cizim: C.DuvarAz,
       },
     ],
@@ -602,20 +602,22 @@ export const SORULAR: Record<Adim, Soru> = {
     kisa: 'Bitişik bina',
     soru: 'Binanın yanında duvar duvara bitişik bina var mı?',
     ipucu:
-      'Komşu binayla aranızda boşluk yoksa bitişiktir. Çizimlerde sizin bina çarpı işaretli, komşular taralı.',
+      'Komşu binayla aranızda boşluk yoksa bitişiktir. Çizimlerde sizin bina çarpı işaretli, komşular taralı. Sokağın köşesindeki binanın iki komşusu olsa da yeri “köşe”dir.',
     secenekler: [
       { deger: 'ayrik', etiket: 'Yok, dört yanı açık', aciklama: 'Ayrık nizam.', cizim: C.NizamAyrik },
       {
         deger: 'bitisik',
-        etiket: 'İki yanında bitişik bina var',
-        aciklama: 'Bitişik nizam, sıranın ortası.',
+        etiket: 'Karşılıklı iki yanında bitişik bina var',
+        aciklama: 'Bitişik nizam, sıranın ortası: komşular sağınızda ve solunuzda.',
         cizim: C.NizamBitisik,
       },
       {
         deger: 'kosede',
-        etiket: 'Yalnız bir yanında bitişik bina var',
-        aciklama: 'Sıranın ucu ya da köşe. Depremde çarpışmadan en çok etkilenen konum.',
+        etiket: 'Sıranın ucunda ya da köşede',
+        aciklama:
+          'Yalnız bir yanında, ya da köşe yapan iki yanında bitişik bina var. Depremde çarpışmadan en çok etkilenen konum.',
         cizim: C.NizamKosede,
+        genisCizim: true,
       },
     ],
     oku: (t) => t.nizam,

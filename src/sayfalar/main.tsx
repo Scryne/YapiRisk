@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client'
 import '../index.css'
 import { Hakkinda } from './Hakkinda'
 import { Inceleme } from './Inceleme'
+import { HataSiniri } from '@/HataSiniri'
 import { servisCalisaniKaydet } from '@/servis-calisani'
 import type { SayfaAdi } from './Sayfa'
 import { Veri } from './Veri'
@@ -17,7 +18,9 @@ const Icerik = SAYFA[document.body.dataset.sayfa as SayfaAdi]
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Icerik />
+    <HataSiniri>
+      <Icerik />
+    </HataSiniri>
   </StrictMode>,
 )
 

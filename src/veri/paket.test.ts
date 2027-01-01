@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { describe, expect, it } from 'vitest'
 import { bilineer, type Izgara } from '../yontem/tehlike'
+import { EN_COK_PARCA, gorunenParcalar } from './parca'
 import { csvOku } from '../yontem/test-yardim'
 
 const KOK = 'public/data/manisa'
@@ -63,6 +64,34 @@ describe('Manisa ayak izi parçaları', () => {
       expect(parca.binalar).toHaveLength(n)
     }
   })
+})
+
+it('4K ekranda binaların göründüğü en uzak ölçekte (z14) hiçbir parça düşmez', () => {
+  // 512 px karo: 3840 × 2160 px = 7,5 × 4,2 karo; İzmir–Manisa sınırında iki ilin parçaları üst üste gelir.
+  const derece = 360 / 2 ** 14
+  const dizinler = ['izmir', 'manisa'].map(
+    (il) =>
+      JSON.parse(readFileSync(`public/data/${il}/bina/dizin.json`, 'utf8')) as {
+        z: number
+        parcalar: [number, number, number][]
+      },
+  )
+  let enCok = 0
+  for (let boylam = 26.2; boylam < 28.9; boylam += 0.05)
+    for (let enlem = 37.9; enlem < 39.4; enlem += 0.05) {
+      const kutu = {
+        bati: boylam,
+        dogu: boylam + derece * 7.5,
+        guney: enlem,
+        kuzey: enlem + derece * 4.22 * Math.cos((enlem * Math.PI) / 180),
+      }
+      enCok = Math.max(
+        enCok,
+        dizinler.reduce((t, d) => t + gorunenParcalar(d, kutu).length, 0),
+      )
+    }
+  expect(enCok).toBeGreaterThan(40)
+  expect(enCok).toBeLessThanOrEqual(EN_COK_PARCA)
 })
 
 describe('Manisa mahalle dizini', () => {

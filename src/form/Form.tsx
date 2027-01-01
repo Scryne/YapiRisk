@@ -26,6 +26,8 @@ interface Props {
   onYazdir: () => void
   /** Değerlendirmeyi taşıyan bağlantı (#paylas); seçim yoksa null. */
   paylasimAdresi: string | null
+  /** Cevaplar başkasının bağlantısından geldi. */
+  paylasilan: boolean
 }
 
 export function Form(p: Props) {
@@ -74,7 +76,8 @@ export function Form(p: Props) {
     </div>
   )
 
-  if (kapsamGoster && kapsam)
+  // Özete kapsam dışı cevapla da gelinebilir (paylaşılan bağlantı, eski kayıt).
+  if (kapsam && (kapsamGoster || ozette))
     return (
       <div className="flex flex-col gap-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
         {ust}
@@ -100,6 +103,7 @@ export function Form(p: Props) {
           onTdth={p.onTdth}
           onYazdir={p.onYazdir}
           paylasimAdresi={p.paylasimAdresi}
+          paylasilan={p.paylasilan}
         />
       </div>
     )

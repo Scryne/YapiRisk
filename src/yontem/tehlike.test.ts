@@ -5,6 +5,8 @@ import {
   bilineer,
   f1,
   fs,
+  GecersizTehlikeHatasi,
+  izgaraDogrula,
   IzgaraDisiHatasi,
   GUVENSIZ_YON_TAVANI,
   ilBandi,
@@ -114,6 +116,32 @@ describe('bilineer ızgara', () => {
   it('ızgara dışı hata verir', () => {
     expect(() => bilineer(izgara, 37.9, 28)).toThrow(IzgaraDisiHatasi)
     expect(() => bilineer(izgara, 38.5, 29.01)).toThrow(IzgaraDisiHatasi)
+  })
+})
+
+describe('eksik ya da bozuk tehlike verisi iyimser sonuca düşmez', () => {
+  const izgara = (d: unknown): Izgara => ({
+    enlemler: [38, 39],
+    boylamlar: [27, 28],
+    degerler: [
+      [1, 1],
+      [1, d as number],
+    ],
+  })
+  const KUTU = [27.1, 38.1, 27.9, 38.9] as const
+  it.each([null, undefined, Number.NaN, 0, -1, '1'])('hücre %s: okuma ve yükleme hata verir', (d) => {
+    expect(() => bilineer(izgara(d), 38.5, 27.5)).toThrow(GecersizTehlikeHatasi)
+    expect(() => izgaraDogrula(izgara(d), KUTU)).toThrow(GecersizTehlikeHatasi)
+  })
+  it('eksik satır, sırasız eksen ve ili kapsamayan ızgara reddedilir; tam ızgara geçer', () => {
+    expect(() => izgaraDogrula(izgara(1), KUTU)).not.toThrow()
+    expect(() => izgaraDogrula({ ...izgara(1), degerler: [[1, 1]] }, KUTU)).toThrow(GecersizTehlikeHatasi)
+    expect(() => izgaraDogrula({ ...izgara(1), enlemler: [39, 38] }, KUTU)).toThrow(GecersizTehlikeHatasi)
+    expect(() => izgaraDogrula(izgara(1), [26.9, 38.1, 27.9, 38.9])).toThrow(GecersizTehlikeHatasi)
+    expect(() => izgaraDogrula(undefined as unknown as Izgara, KUTU)).toThrow(GecersizTehlikeHatasi)
+  })
+  it.each([Number.NaN, 0, -0.1, Infinity])('S_DS %s için bölge verilmez', (s) => {
+    expect(() => tehlikeBolgesi(s, 'ZC')).toThrow(GecersizTehlikeHatasi)
   })
 })
 

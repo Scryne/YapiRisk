@@ -120,8 +120,9 @@ export function Veri() {
         <p>
           Puan tabloları RYTEİE 2019 Ek-A’dan (Resmî Gazete, 16 Şubat 2019, sayı 30688), zemin katsayıları
           Türkiye Bina Deprem Yönetmeliği 2018 Tablo 2.1 ve 2.2’den hücre hücre okundu. Formdaki çizimler
-          yönetmeliğin Şekil A.1’inden yeniden çizildi. Resmî Gazete’de yayımlanan düzenleyici metinlerin
-          çoğaltılması ve işlenmesi Fikir ve Sanat Eserleri Kanunu’nun 31. maddesiyle serbesttir.
+          yönetmeliğin Şekil A.1’inden (betonarme) ve Şekil A.2’sinden (yığma) yeniden çizildi. Resmî
+          Gazete’de yayımlanan düzenleyici metinlerin çoğaltılması ve işlenmesi Fikir ve Sanat Eserleri
+          Kanunu’nun 31. maddesiyle serbesttir.
         </p>
       </Bolum>
 

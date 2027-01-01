@@ -16,6 +16,10 @@ export interface Kayit {
   adim: number
   /** Kullanıcının girdiği AFAD TDTH S_S değeri (seçili konum için); yoksa null. */
   tdthSs: number | null
+  /** Cevapların verildiği binanın konum anahtarı; eski kayıtlarda yok (seçili bina sayılır). */
+  cevapKonumu?: string
+  /** Cevaplar başkasının paylaştığı bağlantıdan geldi; sonuçta yazılır. */
+  paylasilan?: true
 }
 
 const BILMIYORUM = 'bilmiyorum'
@@ -107,9 +111,28 @@ export function kayitOku(): Kayit | null {
       typeof ham.tdthSs === 'number' && ham.tdthSs > 0 && ham.tdthSs <= 4 && secimDogrula(ham.secim)
         ? ham.tdthSs
         : null
-    return { secim: secimDogrula(ham.secim), taslak, adim, tdthSs }
+    return {
+      secim: secimDogrula(ham.secim),
+      taslak,
+      adim,
+      tdthSs,
+      ...(typeof ham.cevapKonumu === 'string' && { cevapKonumu: ham.cevapKonumu }),
+      ...(ham.paylasilan === true && { paylasilan: true as const }),
+    }
   } catch {
     return null
+  }
+}
+
+/** Kayıt tutulabiliyor mu; kapalı ya da dolu depolamada kullanıcıya baştan söylenir. */
+export function kayitYapilabilir(): boolean {
+  try {
+    const d = depo()
+    d?.setItem('yapirisk:deneme', KAYIT_ANAHTARI.repeat(40))
+    d?.removeItem('yapirisk:deneme')
+    return d !== null
+  } catch {
+    return false
   }
 }
 

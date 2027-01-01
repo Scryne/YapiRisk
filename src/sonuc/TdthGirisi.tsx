@@ -25,6 +25,7 @@ export function TdthGirisi({ id: disId, merkez, ssEshm20, tdthSs, onTdth }: Prop
   const [metin, setMetin] = useState('')
   const [hata, setHata] = useState(false)
   const [kopyalandi, setKopyalandi] = useState(false)
+  const [kopyaHatasi, setKopyaHatasi] = useState(false)
   // Değer uygulanınca ya da kaldırılınca tetikleyen düğme ekrandan kalkar; odak yeni duruma taşınır.
   const kullanilanRef = useRef<HTMLParagraphElement>(null)
   const ozetRef = useRef<HTMLElement>(null)
@@ -53,8 +54,10 @@ export function TdthGirisi({ id: disId, merkez, ssEshm20, tdthSs, onTdth }: Prop
     try {
       await navigator.clipboard.writeText(koordinat)
       setKopyalandi(true)
+      setKopyaHatasi(false)
     } catch {
       setKopyalandi(false)
+      setKopyaHatasi(true)
     }
   }
 
@@ -120,6 +123,11 @@ export function TdthGirisi({ id: disId, merkez, ssEshm20, tdthSs, onTdth }: Prop
                 {kopyalandi ? 'Kopyalandı' : 'Kopyala'}
               </Button>
             </span>
+            {kopyaHatasi && (
+              <span role="alert" className="mt-1 block text-error">
+                Koordinat kopyalanamadı; seçip elle kopyalayın.
+              </span>
+            )}
           </li>
           <li>Deprem yer hareketi düzeyi olarak DD-2’yi seçin.</li>
           <li>

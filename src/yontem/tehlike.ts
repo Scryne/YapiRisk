@@ -49,6 +49,33 @@ export class IzgaraDisiHatasi extends Error {
   }
 }
 
+/** Eksik ya da bozuk sayı. Sessizce 0 sayılsaydı tehlike düşük, öncelik iyimser çıkardı; hesap durur. */
+export class GecersizTehlikeHatasi extends Error {
+  constructor(ne: string) {
+    super(`Geçersiz tehlike değeri: ${ne}`)
+    this.name = 'GecersizTehlikeHatasi'
+  }
+}
+
+const artan = (eksen: unknown): eksen is number[] =>
+  Array.isArray(eksen) &&
+  eksen.length >= 2 &&
+  eksen.every((x, i) => Number.isFinite(x) && (i === 0 || x > eksen[i - 1]))
+
+/** Yüklenen ızgara tam mı: eksenler artan, her hücre pozitif sayı ve verilen kutu ızgaranın içinde. */
+export function izgaraDogrula(g: Izgara, [b0, e0, b1, e1]: readonly [number, number, number, number]) {
+  if (!artan(g?.enlemler) || !artan(g.boylamlar)) throw new GecersizTehlikeHatasi('ızgara ekseni')
+  const { enlemler: e, boylamlar: b, degerler: d } = g
+  if (
+    !Array.isArray(d) ||
+    d.length !== e.length ||
+    !d.every((s) => Array.isArray(s) && s.length === b.length && s.every((x) => Number.isFinite(x) && x > 0))
+  )
+    throw new GecersizTehlikeHatasi('ızgara hücresi')
+  if (e0 < e[0] || e1 > e[e.length - 1] || b0 < b[0] || b1 > b[b.length - 1])
+    throw new GecersizTehlikeHatasi('ızgara ili kapsamıyor')
+}
+
 function aralikBul(eksen: number[], x: number): [number, number] {
   if (x < eksen[0] || x > eksen[eksen.length - 1]) return [-1, -1]
   let i = 0
@@ -63,6 +90,9 @@ export function bilineer(izgara: Izgara, enlem: number, boylam: number): number 
   const ty = (enlem - izgara.enlemler[i0]) / (izgara.enlemler[i1] - izgara.enlemler[i0])
   const tx = (boylam - izgara.boylamlar[j0]) / (izgara.boylamlar[j1] - izgara.boylamlar[j0])
   const v = izgara.degerler
+  const koseler = [v[i0]?.[j0], v[i0]?.[j1], v[i1]?.[j0], v[i1]?.[j1]]
+  if (!koseler.every((x) => Number.isFinite(x) && x > 0))
+    throw new GecersizTehlikeHatasi(`${enlem}, ${boylam} çevresindeki hücre`)
   return (v[i0][j0] * (1 - tx) + v[i0][j1] * tx) * (1 - ty) + (v[i1][j0] * (1 - tx) + v[i1][j1] * tx) * ty
 }
 
@@ -89,6 +119,7 @@ export const sd1 = (s1: number, zemin: ZeminCevabi) => Math.max(...adaylar(zemin
 
 /** RYTEİE Tablo A.2. Zemin bilinmiyorsa zayıf zemin (ZC/ZD/ZE) satırları kullanılır. */
 export function tehlikeBolgesi(sdsDegeri: number, zemin: ZeminCevabi): Bolge {
+  if (!(Number.isFinite(sdsDegeri) && sdsDegeri > 0)) throw new GecersizTehlikeHatasi(`S_DS ${sdsDegeri}`)
   const { kayaZemin, zayifZemin, digerleri } = ryteie.tabloA2
   const grup = zemin !== 'bilmiyorum' && kayaZemin.zeminler.includes(zemin) ? kayaZemin : zayifZemin
   for (const [esik, bolge] of grup.esikler) {

@@ -91,10 +91,13 @@ export function mahalleAra(
   sorgu: string,
   { enFazla = 8, bolgeAdi }: { enFazla?: number; bolgeAdi?: string } = {},
 ): AramaSonucu[] {
-  const yokSay = new Set([...TUR_SOZCUKLERI, ...(bolgeAdi ? katla(bolgeAdi).split(' ') : [])])
-  const belirtecler = katla(sorgu)
+  const iller = new Set(bolgeAdi ? katla(bolgeAdi).split(' ') : [])
+  const yazilan = katla(sorgu)
     .split(' ')
-    .filter((b) => b && !yokSay.has(b))
+    .filter((b) => b && !TUR_SOZCUKLERI.has(b))
+  const ilsiz = yazilan.filter((b) => !iller.has(b))
+  // Yalnız il adı yazıldıysa o addaki mahalle aranır ("Aydın" ve "Denizli" adlı mahalleler var).
+  const belirtecler = ilsiz.length ? ilsiz : yazilan
   if (belirtecler.length === 0) return []
   const sonuc: AramaSonucu[] = []
   for (const d of dizin) {

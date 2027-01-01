@@ -58,6 +58,23 @@ describe('mahalleAra (gerçek Manisa dizini)', () => {
     expect(mahalleAra(dizin, 'zafer qqqqzzzz')).toEqual([])
   })
 
+  it('adı il adıyla aynı olan mahalle bulunur', () => {
+    const hepsi = ['aydin', 'denizli', 'izmir', 'manisa'].flatMap(
+      (il) =>
+        (
+          JSON.parse(readFileSync(`public/data/${il}/mahalleler.json`, 'utf8')) as {
+            kayitlar: MahalleKaydi[]
+          }
+        ).kayitlar,
+    )
+    const secenek = { bolgeAdi: 'Aydın Denizli İzmir Manisa' }
+    for (const ad of ['Aydın', 'Denizli']) {
+      expect(hepsi.some((k) => k.ad === ad)).toBe(true)
+      expect(mahalleAra(aramaDizini(hepsi), `${ad} Mahallesi`, secenek)[0].kayit.ad).toBe(ad)
+    }
+    expect(mahalleAra(aramaDizini(hepsi), 'mahallesi', secenek)).toEqual([])
+  })
+
   it('en fazla 8 sonuç, puana göre azalan', () => {
     const s = mahalleAra(dizin, 'yeni')
     expect(s.length).toBeLessThanOrEqual(8)
